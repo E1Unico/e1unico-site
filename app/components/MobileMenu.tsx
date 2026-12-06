@@ -13,6 +13,7 @@ const LINKS: LinkItem[] = [
   { label: "How it works", href: "#how", color: "#ffb020" },
   { label: "UnicoOS", href: "#unicoos", color: "#4a7cff" },
   { label: "Pricing", href: "#pricing", color: "#ffb020" },
+  { label: "Our work", href: "/work", color: "#ffb020" },
   { label: "All services & prices", href: "/services", color: "#d1d5db" },
   { label: "Why trust us", href: "#proof", color: "#d1d5db" },
   { label: "Contact", href: "#contact", color: "#d1d5db" },

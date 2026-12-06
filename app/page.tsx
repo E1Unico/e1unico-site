@@ -5,6 +5,7 @@ import BuyButton from "./components/BuyButton";
 import MobileMenu from "./components/MobileMenu";
 import CallbackForm from "./components/CallbackForm";
 import { SUPPORT_EMAIL } from "../lib/contact";
+import { WORK } from "../lib/work";
 
 export const metadata: Metadata = {
   title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
@@ -208,6 +209,7 @@ export default function Home() {
             <a href="#unicoos" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">UnicoOS</a>
             <a href="#pricing" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">Pricing</a>
             <Link href="/services" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden lg:block">All services</Link>
+            <Link href="/work" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">Work</Link>
             <a href="#proof" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden lg:block">Why trust us</a>
             <a href="#pricing" style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 13.5, padding: "10px 18px", borderRadius: 11, textDecoration: "none" }}>
               Start your launch
@@ -448,7 +450,36 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p style={{ color: MUT2, fontSize: 14, marginTop: 20 }}>
+          <div style={{ marginTop: 48 }}>
+            <p style={{ ...eyebrow, color: GOLD }}>Work we have shipped</p>
+            <h3 style={{ fontSize: "clamp(24px,3.4vw,34px)", fontWeight: 900, letterSpacing: "-0.025em", marginTop: 12, marginBottom: 8 }}>
+              Three Texas businesses, live right now.
+            </h3>
+            <p style={{ color: MUT, fontSize: 16, maxWidth: "58ch" }}>
+              Click any of them. We would rather you judged the work than took our word for it.
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginTop: 26 }}>
+              {WORK.map(w => (
+                <a key={w.slug} href={w.url} target="_blank" rel="noreferrer" className="card-lift"
+                  style={{ border: `1px solid ${LINE}`, borderRadius: 16, background: PANEL, overflow: "hidden", textDecoration: "none", color: "white", minWidth: 0, display: "block" }}>
+                  <Image src={`/work/${w.slug}.jpg`} alt={`${w.name} website`} width={1280} height={800}
+                    sizes="(max-width: 700px) 100vw, 360px"
+                    style={{ width: "100%", height: "auto", display: "block", borderBottom: `1px solid ${LINE}` }} />
+                  <div style={{ padding: "16px 18px 18px" }}>
+                    <p style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.015em" }}>{w.name}</p>
+                    <p style={{ color: MUT, fontSize: 14, marginTop: 4 }}>{w.what} · {w.where}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <p style={{ marginTop: 22, fontSize: 15.5 }}>
+              <Link href="/work" style={{ color: GOLD, fontWeight: 700, textDecoration: "none" }}>
+                See the work →
+              </Link>
+            </p>
+          </div>
+
+          <p style={{ color: MUT2, fontSize: 14, marginTop: 36 }}>
             Verify both:{" "}
             <a href="https://www.bbb.org/us/tx/spring/profile/business-consultant/e1-unico-corporation-0915-90076784/" target="_blank" rel="noreferrer" style={{ color: MUT, fontWeight: 600 }}>BBB profile</a>
             {" · "}
@@ -514,6 +545,7 @@ export default function Home() {
       <footer style={{ borderTop: `1px solid ${LINE}`, padding: "48px 20px 32px", background: "#05050a" }}>
         <div style={wrap}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 24px", marginBottom: 20, fontSize: 13, justifyContent: "center" }}>
+            <Link href="/work" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>Our work</Link>
             <Link href="/services" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>All services</Link>
             <a href="https://unicoos.app" target="_blank" rel="noreferrer" style={{ color: "#818cf8", textDecoration: "none", fontWeight: 600 }}>UnicoOS →</a>
             <Link href="/apps" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>All Unico apps</Link>
