@@ -6,7 +6,7 @@ import { WORK } from "../../lib/work";
 export const metadata: Metadata = {
   title: "Work We Have Shipped — E1 Unico Corporation",
   description:
-    "Live client websites E1 Unico built for Texas businesses: J&L Effect and ChopiMex Bordados.",
+    "Live websites E1 Unico built for Texas businesses: Industrial Drip, Sabrina's Boarding & Grooming, J&L Effect and ChopiMex Bordados.",
   alternates: { canonical: "/work" },
 };
 
@@ -34,7 +34,7 @@ export default function WorkPage() {
             Sites we have shipped.
           </h1>
           <p style={{ color: MUT, fontSize: "clamp(17px,2vw,20px)", maxWidth: "62ch", marginTop: 18, lineHeight: 1.6 }}>
-            Real client sites, live right now. Click any of them and judge for yourself. Demos and sites for businesses that have not opened yet are not on this page.
+            Real business sites, live right now. Click any of them and judge for yourself. Demos and sites for businesses that have not opened yet are not on this page.
           </p>
         </div>
       </section>

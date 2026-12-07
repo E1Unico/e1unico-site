@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import BuyButton from "./components/BuyButton";
 import MobileMenu from "./components/MobileMenu";
 import CallbackForm from "./components/CallbackForm";
-import { SUPPORT_EMAIL } from "../lib/contact";
+import { SUPPORT_EMAIL, OFFICE_ADDRESS, SPRING_ADDRESS, SPRING_MAP_URL, OFFICE_MAP_URL, BOOKING_URL, UNICOCARD_URL, UNICOCARD_VCF_URL, UNICOCARD_QR_SRC } from "../lib/contact";
 import { WORK } from "../lib/work";
 import ServicesCatalog from "./components/ServicesCatalog";
 import { priceLabel, priceAmount } from "../lib/pricing";
@@ -156,7 +156,7 @@ const credentials = [
   { name: "BBB Accredited", desc: "Accredited business with a public profile and rating." },
   { name: "SAM.gov", desc: "Registered to do business with the federal government. UEI YSEHX6CMMWA9, CAGE 24MC6." },
   { name: "LEI issued", desc: "Legal Entity Identifier on file with GLEIF, the global registry." },
-  { name: "Texas corporation", desc: "Spring, Texas. Real address, real filings, real phone." },
+  { name: "Texas corporation", desc: "Port Lavaca and Spring, Texas. Real addresses, real filings, real phone." },
 ];
 
 const faqs = [
@@ -246,6 +246,10 @@ const jsonLd = {
     postalCode: "77373-6743",
     addressCountry: "US",
   },
+  location: [
+    { "@type": "Place", name: "E1 Unico Corporation, Port Lavaca (in person by appointment)", address: { "@type": "PostalAddress", streetAddress: "605 N. Virginia St", addressLocality: "Port Lavaca", addressRegion: "TX", postalCode: "77979", addressCountry: "US" } },
+    { "@type": "Place", name: "E1 Unico Corporation, Spring (appointments Saturday and Sunday only)", address: { "@type": "PostalAddress", streetAddress: "4402 Rosegate Dr", addressLocality: "Spring", addressRegion: "TX", postalCode: "77373-6743", addressCountry: "US" } },
+  ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -299,7 +303,7 @@ export default function Home() {
         <div className="glow-orb" style={{ width: 860, height: 860, background: GOLD, left: -300, top: -380, opacity: 0.13 }} />
         <div className="glow-orb glow-orb-2" style={{ width: 760, height: 760, background: BLUE, right: -260, bottom: -420, opacity: 0.13 }} />
         <div style={{ ...wrap, position: "relative", zIndex: 10 }}>
-          <p style={eyebrow}>Business launch &amp; consulting · Spring, Texas</p>
+          <p style={eyebrow}>Business launch &amp; consulting · Port Lavaca &amp; Spring, Texas</p>
           <h1 style={{ fontSize: "clamp(40px, 6.6vw, 78px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.04, marginTop: 18 }}>
             We launch the business.<br />
             <span style={{ color: GOLD }}>Then we hand you the system to run it.</span>
@@ -742,9 +746,22 @@ export default function Home() {
                 <a href={`mailto:${SUPPORT_EMAIL}`} style={{ fontSize: 18, fontWeight: 600, color: "white", textDecoration: "none" }}>{SUPPORT_EMAIL}</a>
               </p>
             </div>
-            <p style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 16, color: MUT, fontSize: 15.5, marginTop: 26 }}>
-              4402 Rosegate Dr, Spring, TX 77373
-            </p>
+            <div style={{ marginTop: 22 }}>
+              <p style={eyebrow}>Port Lavaca, TX · in person by appointment</p>
+              <p style={{ marginTop: 8 }}>
+                <a href={OFFICE_MAP_URL} target="_blank" rel="noreferrer" style={{ fontSize: 18, fontWeight: 600, color: "white", textDecoration: "none" }}>{OFFICE_ADDRESS}</a>
+              </p>
+              <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>In-person appointments are also available. Pick a time that works for you.</p>
+              <p style={{ ...eyebrow, marginTop: 22 }}>Spring, TX · Saturday &amp; Sunday only</p>
+              <p style={{ marginTop: 8 }}>
+                <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ fontSize: 18, fontWeight: 600, color: "white", textDecoration: "none" }}>{SPRING_ADDRESS}</a>
+              </p>
+              <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>Spring appointments are weekends only: Saturday and Sunday. Choose a Saturday or Sunday when you book.</p>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer"
+                style={{ display: "inline-block", marginTop: 14, background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15.5, padding: "13px 22px", borderRadius: 12, textDecoration: "none" }}>
+                Book an appointment →
+              </a>
+            </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
               <BuyButton product="launch-special" label={`Order the Launch Special — ${priceLabel("launch-special")}`}
                 style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15.5, padding: "14px 22px", borderRadius: 12, border: "none", cursor: "pointer" }} />
@@ -756,6 +773,38 @@ export default function Home() {
             <h3 style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.02em", marginBottom: 6 }}>Request a callback</h3>
             <p style={{ color: MUT, fontSize: 15, marginBottom: 20 }}>Leave your number. We call you in the evening window.</p>
             <CallbackForm />
+          </div>
+        </div>
+
+        {/* Our UnicoCard: scan it, save it, or open it */}
+        <div id="card" style={{ ...wrap, marginTop: 28 }}>
+          <div style={{ ...cardBase, borderRadius: 20, padding: "clamp(24px,4vw,36px)", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
+            <a href={UNICOCARD_URL} target="_blank" rel="noreferrer" aria-label="Open the E1 Unico UnicoCard"
+              style={{ background: "white", borderRadius: 16, padding: 12, lineHeight: 0, flex: "0 0 auto" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={UNICOCARD_QR_SRC} alt="QR code for the E1 Unico UnicoCard" width={168} height={168} loading="lazy" style={{ display: "block", width: 168, height: 168 }} />
+            </a>
+            <div style={{ flex: "1 1 280px", minWidth: 0 }}>
+              <p style={eyebrow}>Our UnicoCard</p>
+              <h3 style={{ fontSize: 24, fontWeight: 900, letterSpacing: "-0.02em", marginTop: 8 }}>Keep E1 Unico in your phone.</h3>
+              <p style={{ color: MUT, fontSize: 15.5, marginTop: 8 }}>
+                Scan the code with your camera, or save the contact. Phone, email, address and the booking link, all in one place.
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 18 }}>
+                <a href={UNICOCARD_VCF_URL} download="E1-Unico-Corporation.vcf"
+                  style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15, padding: "13px 20px", borderRadius: 12, textDecoration: "none" }}>
+                  Save contact
+                </a>
+                <a href={UNICOCARD_URL} target="_blank" rel="noreferrer"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.16)", color: "white", fontWeight: 700, fontSize: 15, padding: "13px 20px", borderRadius: 12, textDecoration: "none" }}>
+                  Open the card
+                </a>
+                <a href={UNICOCARD_QR_SRC} download="E1-Unico-card-QR.png"
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.16)", color: "white", fontWeight: 700, fontSize: 15, padding: "13px 20px", borderRadius: 12, textDecoration: "none" }}>
+                  Download QR code
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -770,6 +819,9 @@ export default function Home() {
             <Link href="/apps" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>All Unico apps</Link>
             <a href="https://IndustrialDrip.Net" target="_blank" rel="noreferrer" style={{ color: "#f87171", textDecoration: "none", fontWeight: 600 }}>IndustrialDrip.Net →</a>
             <a href="tel:18333186426" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>1-833-E1-UNICO</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>Book an appointment</a>
+            <a href={OFFICE_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{OFFICE_ADDRESS}</a>
+            <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{SPRING_ADDRESS} (Sat &amp; Sun)</a>
             <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>{SUPPORT_EMAIL}</a>
             <Link href="/legal/privacy" style={{ color: MUT2, textDecoration: "none", fontWeight: 600 }}>Privacy Policy</Link>
             <Link href="/legal/terms" style={{ color: MUT2, textDecoration: "none", fontWeight: 600 }}>Terms of Service</Link>
