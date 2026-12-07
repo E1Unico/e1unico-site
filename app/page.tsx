@@ -156,7 +156,7 @@ const credentials = [
   { name: "BBB Accredited", desc: "Accredited business with a public profile and rating." },
   { name: "SAM.gov", desc: "Registered to do business with the federal government. UEI YSEHX6CMMWA9, CAGE 24MC6." },
   { name: "LEI issued", desc: "Legal Entity Identifier on file with GLEIF, the global registry." },
-  { name: "Texas corporation", desc: "Port Lavaca and Spring, Texas. Real addresses, real filings, real phone." },
+  { name: "Texas corporation", desc: "Offices in Port Lavaca and Spring, Texas, serving clients worldwide. Real addresses, real filings, real phone." },
 ];
 
 const faqs = [
@@ -303,7 +303,7 @@ export default function Home() {
         <div className="glow-orb" style={{ width: 860, height: 860, background: GOLD, left: -300, top: -380, opacity: 0.13 }} />
         <div className="glow-orb glow-orb-2" style={{ width: 760, height: 760, background: BLUE, right: -260, bottom: -420, opacity: 0.13 }} />
         <div style={{ ...wrap, position: "relative", zIndex: 10 }}>
-          <p style={eyebrow}>Business launch &amp; consulting · Port Lavaca &amp; Spring, Texas</p>
+          <p style={eyebrow}>Business launch &amp; consulting · Worldwide services 🌐 · Offices in Port Lavaca &amp; Spring, Texas</p>
           <h1 style={{ fontSize: "clamp(40px, 6.6vw, 78px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.04, marginTop: 18 }}>
             We launch the business.<br />
             <span style={{ color: GOLD }}>Then we hand you the system to run it.</span>
@@ -757,9 +757,12 @@ export default function Home() {
                 <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ fontSize: 18, fontWeight: 600, color: "white", textDecoration: "none" }}>{SPRING_ADDRESS}</a>
               </p>
               <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>Spring appointments are weekends only: Saturday and Sunday. Choose a Saturday or Sunday when you book.</p>
+              <p style={{ ...eyebrow, marginTop: 22 }}>Virtual · worldwide</p>
+              <p style={{ marginTop: 8, fontSize: 18, fontWeight: 600, color: "white" }}>Video appointments, wherever you are</p>
+              <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>Not in Texas? Meet us by video on UnicoOS. Book a time and we send you the link. It opens in your browser: no account, no download.</p>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer"
                 style={{ display: "inline-block", marginTop: 14, background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15.5, padding: "13px 22px", borderRadius: 12, textDecoration: "none" }}>
-                Book an appointment →
+                Book in person or by video →
               </a>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
@@ -820,6 +823,7 @@ export default function Home() {
             <a href="https://IndustrialDrip.Net" target="_blank" rel="noreferrer" style={{ color: "#f87171", textDecoration: "none", fontWeight: 600 }}>IndustrialDrip.Net →</a>
             <a href="tel:18333186426" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>1-833-E1-UNICO</a>
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>Book an appointment</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>Virtual appointments worldwide</a>
             <a href={OFFICE_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{OFFICE_ADDRESS}</a>
             <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{SPRING_ADDRESS} (Sat &amp; Sun)</a>
             <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>{SUPPORT_EMAIL}</a>
