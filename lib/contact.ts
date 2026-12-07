@@ -12,3 +12,6 @@ export const BOOKING_URL = "https://unicoos.app/book/manuel";
 export const UNICOCARD_URL = "https://www.unicoos.app/card/e1unico";
 export const UNICOCARD_VCF_URL = "https://www.unicoos.app/card/e1unico/vcard.vcf";
 export const UNICOCARD_QR_SRC = "/brand/e1unico-card-qr.png";
+// Spring, TX: appointments on Saturday and Sunday only (Unico, 2026-12-07).
+export const SPRING_ADDRESS = "4402 Rosegate Dr, Spring, TX 77373";
+export const SPRING_MAP_URL = "https://www.google.com/maps/search/?api=1&query=4402+Rosegate+Dr%2C+Spring%2C+TX+77373";
