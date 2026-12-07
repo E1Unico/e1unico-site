@@ -7,6 +7,7 @@ import CallbackForm from "./components/CallbackForm";
 import { SUPPORT_EMAIL } from "../lib/contact";
 import { WORK } from "../lib/work";
 import ServicesCatalog from "./components/ServicesCatalog";
+import { priceLabel, priceAmount } from "../lib/pricing";
 
 export const metadata: Metadata = {
   title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
@@ -484,7 +485,7 @@ export default function Home() {
             <div style={{ ...cardBase, borderColor: GOLD, background: "linear-gradient(180deg, rgba(255,176,32,0.08), rgba(255,176,32,0) 60%), #0d0e16", display: "flex", flexDirection: "column", padding: "30px 26px" }}>
               <span style={{ alignSelf: "flex-start", fontSize: 11.5, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", background: GOLD, color: "#120c00", padding: "5px 11px", borderRadius: 999, marginBottom: 14 }}>Most popular</span>
               <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>The 2K Special</p>
-              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>$2,350</p>
+              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>{priceLabel("2k-special")}</p>
               <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One payment, state filing fee included. Then UnicoCare from $99/mo.</p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
@@ -505,7 +506,7 @@ export default function Home() {
             <div style={{ ...cardBase, display: "flex", flexDirection: "column", padding: "30px 26px" }}>
               <span style={{ display: "block", height: 26, marginBottom: 14 }} aria-hidden />
               <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>Website only</p>
-              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>$1,197</p>
+              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>{priceLabel("website-5-pages")}</p>
               <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One time. You already have the company.</p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
@@ -525,11 +526,11 @@ export default function Home() {
               <span style={{ display: "block", height: 26, marginBottom: 14 }} aria-hidden />
               <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>UnicoCare</p>
               <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>
-                $99<span style={{ fontSize: 21, fontWeight: 700, color: MUT, letterSpacing: 0 }}>/mo</span>
+                {priceAmount("unicocare-essential")}<span style={{ fontSize: 21, fontWeight: 700, color: MUT, letterSpacing: 0 }}>/mo</span>
               </p>
               <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>Essential. Starts after your free first month.</p>
               <p style={{ color: MUT2, fontSize: 13.5, marginTop: 10, lineHeight: 1.5 }}>
-                Visible $199 · AI $299 · Pro $499.<br />No contract. Cancel any time after month one.
+                {`Visible ${priceAmount("unicocare-visible")} · AI ${priceAmount("unicocare-ai")} · Pro ${priceAmount("unicocare-pro")}.`}<br />No contract. Cancel any time after month one.
               </p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[

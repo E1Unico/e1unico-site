@@ -1,4 +1,5 @@
 import BuyButton from "./BuyButton";
+import { priceLabel, priceAmount } from "../../lib/pricing";
 
 // The full à la carte catalogue. Rendered on BOTH the homepage (where it has
 // always lived) and on /services, from this one file, so the two cannot drift
@@ -21,7 +22,7 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           {/* Flagship row */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 20 }}>
             {[
-              { product: "2k-special", emoji: "🚀", title: "The 2K Special", tag: "Most Popular", price: "$2,350", sub: "State fee included", desc: "Entity formation, EIN, registered agent, logo, email, Google profile, UnicoOS + strategy session. Everything to launch.", highlight: true, orderPage: null },
+              { product: "2k-special", emoji: "🚀", title: "The 2K Special", tag: "Most Popular", price: priceLabel("2k-special"), sub: "State fee included", desc: "Entity formation, EIN, registered agent, logo, email, Google profile, UnicoOS + strategy session. Everything to launch.", highlight: true, orderPage: null },
               { product: "lite-website-app", emoji: "💻", title: "Lite Website / App", tag: "Get Online", price: "$2,000/mo", sub: "+ $2,500 setup", desc: "Professional website or mobile-ready web app. Clean design, fast, SEO-ready. Perfect for businesses that need a strong online presence fast.", highlight: false, orderPage: "/order/lite-website-app" },
               { product: "custom-website-app", emoji: "⚡", title: "Custom Website / App", tag: "Premium Build", price: "$10,000", sub: "+ $2,500/mo maintenance", desc: "Fully custom-built website or web app. Unique design, advanced features, built to scale. We maintain it every month so it stays sharp.", highlight: false, orderPage: "/order/custom-website-app" },
             ].map(s => (
@@ -64,10 +65,10 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
               {[
-                { product: "unicocare-essential", emoji: "🛟", title: "Essential", tag: "Required Floor", price: "$99",  desc: "Email + website hosting, SSL, backups, support." },
-                { product: "unicocare-visible",   emoji: "🔎", title: "Visible",   tag: "Add Visibility",  price: "$199", desc: "Local SEO, GBP mgmt, monthly content, reviews." },
-                { product: "unicocare-ai",        emoji: "🤖", title: "AI",        tag: "Recommended",     price: "$299", desc: "AEO — be cited by ChatGPT, Claude, Perplexity, Gemini.", highlight: true },
-                { product: "unicocare-pro",       emoji: "👑", title: "Pro",       tag: "Done For You",   price: "$499", desc: "Ads + social + 4hr updates + dedicated AM." },
+                { product: "unicocare-essential", emoji: "🛟", title: "Essential", tag: "Required Floor", price: priceAmount("unicocare-essential"),  desc: "Email + website hosting, SSL, backups, support." },
+                { product: "unicocare-visible",   emoji: "🔎", title: "Visible",   tag: "Add Visibility",  price: priceAmount("unicocare-visible"), desc: "Local SEO, GBP mgmt, monthly content, reviews." },
+                { product: "unicocare-ai",        emoji: "🤖", title: "AI",        tag: "Recommended",     price: priceAmount("unicocare-ai"), desc: "AEO — be cited by ChatGPT, Claude, Perplexity, Gemini.", highlight: true },
+                { product: "unicocare-pro",       emoji: "👑", title: "Pro",       tag: "Done For You",   price: priceAmount("unicocare-pro"), desc: "Ads + social + 4hr updates + dedicated AM." },
               ].map(t => (
                 <div key={t.product} style={{ position: "relative", background: t.highlight ? "linear-gradient(155deg, rgba(99,102,241,0.22), rgba(201,168,76,0.12))" : "rgba(255,255,255,0.04)", border: t.highlight ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(255,255,255,0.08)", borderRadius: 16, padding: "18px 16px", display: "flex", flexDirection: "column" }} className="card-lift">
                   <span style={{ fontSize: 10, fontWeight: 700, color: t.highlight ? "#a5b4fc" : "#9ca3af", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>{t.tag}</span>
@@ -87,15 +88,15 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           <p style={{ color: "#6b7280", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 16 }}>À La Carte Services</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 14 }}>
             {[
-              { product: "llc-formation",       emoji: "📋", title: "LLC Formation",              price: "$649",      sub: "state fee included",  desc: "Business name search, state filing, EIN + registered agent (1 yr) — we pay the state fee for you" },
-              { product: "ein-only",             emoji: "🔢", title: "EIN / Federal Tax ID",        price: "$149",      sub: "one-time",  desc: "Get your Federal Tax ID fast. Required to open business accounts, hire, and operate legally. Usually same business day." },
-              { product: "logo-brand-kit",       emoji: "🎨", title: "Logo + Brand Kit",           price: "$299",      sub: "one-time",  desc: "Logo, colors, fonts, brand guidelines" },
-              { product: "google-business",      emoji: "🗺️", title: "Google Business Setup",     price: "$149",      sub: "one-time",  desc: "Full profile setup + optimization for local search" },
-              { product: "social-media-setup",   emoji: "📱", title: "Social Media Setup",         price: "$649",      sub: "+ $200/mo management",  desc: "Facebook, Instagram, LinkedIn — fully branded, set up, and managed for you every month." },
-              { product: "website-starter",      emoji: "💻", title: "Business Website",           price: "$499",      sub: "one-time",  desc: "5-page professional site, mobile-ready, SEO-optimized" },
-              { product: "strategy-session",     emoji: "🧠", title: "Strategy Session (1hr)",     price: "$150",      sub: "one-time",  desc: "1-on-1 with Unico — business plan, marketing, next steps" },
-              { product: "consulting-retainer",  emoji: "📈", title: "Monthly Consulting",         price: "$500",      sub: "per month", desc: "Weekly meetings, number reviews, growth guidance" },
-              { product: "unicoos-website-bundle",emoji: "⚡", title: "UnicoOS + Website Bundle", price: "$1,497",    sub: "one-time",  desc: "UnicoOS Pro (1 year) + custom business website" },
+              { product: "llc-formation",       emoji: "📋", title: "LLC Formation",              price: priceLabel("llc-formation"),      sub: "state fee included",  desc: "Business name search, state filing, EIN + registered agent (1 yr) — we pay the state fee for you" },
+              { product: "ein-only",             emoji: "🔢", title: "EIN / Federal Tax ID",        price: priceLabel("ein-only"),      sub: "one-time",  desc: "Get your Federal Tax ID fast. Required to open business accounts, hire, and operate legally. Usually same business day." },
+              { product: "logo-brand-kit",       emoji: "🎨", title: "Logo + Brand Kit",           price: priceLabel("logo-brand-kit"),      sub: "one-time",  desc: "Logo, colors, fonts, brand guidelines" },
+              { product: "google-business",      emoji: "🗺️", title: "Google Business Setup",     price: priceLabel("google-business"),      sub: "one-time",  desc: "Full profile setup + optimization for local search" },
+              { product: "social-media-setup",   emoji: "📱", title: "Social Media Setup",         price: priceLabel("social-media-setup"),      sub: "+ $200/mo management",  desc: "Facebook, Instagram, LinkedIn — fully branded, set up, and managed for you every month." },
+              { product: "website-starter",      emoji: "💻", title: "Business Website",           price: priceLabel("website-starter"),      sub: "one-time",  desc: "5-page professional site, mobile-ready, SEO-optimized" },
+              { product: "strategy-session",     emoji: "🧠", title: "Strategy Session (1hr)",     price: priceLabel("strategy-session"),      sub: "one-time",  desc: "1-on-1 with Unico — business plan, marketing, next steps" },
+              { product: "consulting-retainer",  emoji: "📈", title: "Monthly Consulting",         price: priceLabel("consulting-retainer"),      sub: "per month", desc: "Weekly meetings, number reviews, growth guidance" },
+              { product: "unicoos-website-bundle",emoji: "⚡", title: "UnicoOS + Website Bundle", price: priceLabel("unicoos-website-bundle"),    sub: "one-time",  desc: "UnicoOS Pro (1 year) + custom business website" },
             ].map(s => (
               <div key={s.product} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16, padding: "20px 18px", display: "flex", flexDirection: "column" }} className="card-lift">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
@@ -116,15 +117,15 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           <p style={{ color: "#6b7280", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 16, marginTop: 40 }}>📄 Career & Document Services</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 14 }}>
             {[
-              { product: "career-bundle",        emoji: "⭐", title: "Career Bundle",            price: "$597", sub: "best value", desc: "Resume + Cover Letter + LinkedIn + Thank You Letter — full package", badge: "Best Value" },
-              { product: "resume-writing",        emoji: "📄", title: "Resume Writing",           price: "$249", sub: "one-time",   desc: "ATS-optimized, professionally written. Delivered in Word + PDF", badge: "" },
-              { product: "resume-cover-bundle",   emoji: "📎", title: "Resume + Cover Letter",    price: "$349", sub: "one-time",   desc: "Both documents together at a bundled price", badge: "Popular" },
-              { product: "cover-letter",          emoji: "✉️", title: "Cover Letter",             price: "$79",  sub: "one-time",   desc: "Personalized, compelling — tailored to your target job", badge: "" },
-              { product: "linkedin-optimization", emoji: "💼", title: "LinkedIn Optimization",    price: "$350", sub: "one-time",   desc: "Full profile rebuild — headline, summary, experience, and skills rewritten to attract top opportunities", badge: "" },
-              { product: "bio-writing",           emoji: "🖊️", title: "Professional Bio",         price: "$149",  sub: "one-time",   desc: "150-300 word bio for websites, press kits, or speaking events", badge: "" },
-              { product: "resume-review",         emoji: "🔍", title: "Resume Review",            price: "$97",  sub: "one-time",   desc: "Detailed written feedback on your existing resume", badge: "" },
-              { product: "thank-you-letter",      emoji: "🙏", title: "Thank You Letter",         price: "$49",  sub: "one-time",   desc: "Post-interview follow-up that keeps you top of mind", badge: "" },
-              { product: "reference-letter",      emoji: "📝", title: "Reference Letter",         price: "$69",  sub: "one-time",   desc: "Professional reference letter template, ready for signatures", badge: "" },
+              { product: "career-bundle",        emoji: "⭐", title: "Career Bundle",            price: priceLabel("career-bundle"), sub: "best value", desc: "Resume + Cover Letter + LinkedIn + Thank You Letter — full package", badge: "Best Value" },
+              { product: "resume-writing",        emoji: "📄", title: "Resume Writing",           price: priceLabel("resume-writing"), sub: "one-time",   desc: "ATS-optimized, professionally written. Delivered in Word + PDF", badge: "" },
+              { product: "resume-cover-bundle",   emoji: "📎", title: "Resume + Cover Letter",    price: priceLabel("resume-cover-bundle"), sub: "one-time",   desc: "Both documents together at a bundled price", badge: "Popular" },
+              { product: "cover-letter",          emoji: "✉️", title: "Cover Letter",             price: priceLabel("cover-letter"),  sub: "one-time",   desc: "Personalized, compelling — tailored to your target job", badge: "" },
+              { product: "linkedin-optimization", emoji: "💼", title: "LinkedIn Optimization",    price: priceLabel("linkedin-optimization"), sub: "one-time",   desc: "Full profile rebuild — headline, summary, experience, and skills rewritten to attract top opportunities", badge: "" },
+              { product: "bio-writing",           emoji: "🖊️", title: "Professional Bio",         price: priceLabel("bio-writing"),  sub: "one-time",   desc: "150-300 word bio for websites, press kits, or speaking events", badge: "" },
+              { product: "resume-review",         emoji: "🔍", title: "Resume Review",            price: priceLabel("resume-review"),  sub: "one-time",   desc: "Detailed written feedback on your existing resume", badge: "" },
+              { product: "thank-you-letter",      emoji: "🙏", title: "Thank You Letter",         price: priceLabel("thank-you-letter"),  sub: "one-time",   desc: "Post-interview follow-up that keeps you top of mind", badge: "" },
+              { product: "reference-letter",      emoji: "📝", title: "Reference Letter",         price: priceLabel("reference-letter"),  sub: "one-time",   desc: "Professional reference letter template, ready for signatures", badge: "" },
             ].map(s => (
               <div key={s.product} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16, padding: "20px 18px", display: "flex", flexDirection: "column", position: "relative" }} className="card-lift">
                 {s.badge && <span style={{ position: "absolute", top: 12, right: 12, fontSize: 9, fontWeight: 700, background: "rgba(201,168,76,0.2)", color: "#c9a84c", padding: "2px 8px", borderRadius: 999, textTransform: "uppercase", letterSpacing: "0.1em" }}>{s.badge}</span>}
@@ -149,9 +150,9 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           {/* Featured hero builds */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14, marginBottom: 14 }}>
             {[
-              { product: "full-digital-package", emoji: "⚡", title: "Full Digital Package", price: "$1,499", sub: "one-time", desc: "Website + Logo + SEO + Google Business + Social Media. Everything to launch your full online presence.", badge: "Best Value" },
-              { product: "ecommerce-website",    emoji: "🛒", title: "E-Commerce Website",   price: "$1,499", sub: "one-time", desc: "Full online store with products, cart, Stripe checkout, and order management. Start selling online.", badge: "Sell Online" },
-              { product: "website-10-pages",     emoji: "💻", title: "10-Page Website",      price: "$999",   sub: "one-time", desc: "Comprehensive multi-page site for established businesses. Custom design, all content built for you.", badge: "" },
+              { product: "full-digital-package", emoji: "⚡", title: "Full Digital Package", price: priceLabel("full-digital-package"), sub: "one-time", desc: "Website + Logo + SEO + Google Business + Social Media. Everything to launch your full online presence.", badge: "Best Value" },
+              { product: "ecommerce-website",    emoji: "🛒", title: "E-Commerce Website",   price: priceLabel("ecommerce-website"), sub: "one-time", desc: "Full online store with products, cart, Stripe checkout, and order management. Start selling online.", badge: "Sell Online" },
+              { product: "website-10-pages",     emoji: "💻", title: "10-Page Website",      price: priceLabel("website-10-pages"),   sub: "one-time", desc: "Comprehensive multi-page site for established businesses. Custom design, all content built for you.", badge: "" },
             ].map(s => (
               <div key={s.product} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(79,70,229,0.2)", borderRadius: 16, padding: "22px 20px", display: "flex", flexDirection: "column", position: "relative" }} className="card-lift">
                 {s.badge && <span style={{ position: "absolute", top: 12, right: 12, fontSize: 9, fontWeight: 700, background: "rgba(79,70,229,0.2)", color: "#818cf8", padding: "2px 8px", borderRadius: 999, textTransform: "uppercase", letterSpacing: "0.1em" }}>{s.badge}</span>}
@@ -169,11 +170,11 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           {/* Smaller website options */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
             {[
-              { product: "landing-page",         emoji: "🎯", title: "Landing Page",           price: "$299",  sub: "one-time",   desc: "Single high-converting page. Perfect for promos or lead gen." },
-              { product: "website-5-pages",       emoji: "🌐", title: "5-Page Website",         price: "$599",  sub: "one-time",   desc: "Home, About, Services, Contact + 1 custom page." },
-              { product: "website-redesign",      emoji: "🔄", title: "Website Redesign",       price: "$699",  sub: "one-time",   desc: "We rebuild your old site — modern, fast, mobile-first." },
-              { product: "website-seo",           emoji: "🔍", title: "Website + SEO",          price: "$899",  sub: "one-time",   desc: "Site build plus full SEO setup and Google Search Console." },
-              { product: "website-copywriting",   emoji: "✍️", title: "Website + Copywriting",  price: "$899",  sub: "one-time",   desc: "We build it AND write every word on every page." },
+              { product: "landing-page",         emoji: "🎯", title: "Landing Page",           price: priceLabel("landing-page"),  sub: "one-time",   desc: "Single high-converting page. Perfect for promos or lead gen." },
+              { product: "website-5-pages",       emoji: "🌐", title: "5-Page Website",         price: priceLabel("website-5-pages"),  sub: "one-time",   desc: "Home, About, Services, Contact + 1 custom page." },
+              { product: "website-redesign",      emoji: "🔄", title: "Website Redesign",       price: priceLabel("website-redesign"),  sub: "one-time",   desc: "We rebuild your old site — modern, fast, mobile-first." },
+              { product: "website-seo",           emoji: "🔍", title: "Website + SEO",          price: priceLabel("website-seo"),  sub: "one-time",   desc: "Site build plus full SEO setup and Google Search Console." },
+              { product: "website-copywriting",   emoji: "✍️", title: "Website + Copywriting",  price: priceLabel("website-copywriting"),  sub: "one-time",   desc: "We build it AND write every word on every page." },
 
             ].map(s => (
               <div key={s.product} style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: "18px 16px", display: "flex", flexDirection: "column" }} className="card-lift">
