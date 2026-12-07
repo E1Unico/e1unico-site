@@ -757,9 +757,12 @@ export default function Home() {
                 <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ fontSize: 18, fontWeight: 600, color: "white", textDecoration: "none" }}>{SPRING_ADDRESS}</a>
               </p>
               <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>Spring appointments are weekends only: Saturday and Sunday. Choose a Saturday or Sunday when you book.</p>
+              <p style={{ ...eyebrow, marginTop: 22 }}>Virtual · worldwide</p>
+              <p style={{ marginTop: 8, fontSize: 18, fontWeight: 600, color: "white" }}>Video appointments, wherever you are</p>
+              <p style={{ color: MUT, fontSize: 15, marginTop: 8 }}>Not in Texas? Meet us by video on UnicoOS. Book a time and we send you the link. It opens in your browser: no account, no download.</p>
               <a href={BOOKING_URL} target="_blank" rel="noreferrer"
                 style={{ display: "inline-block", marginTop: 14, background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15.5, padding: "13px 22px", borderRadius: 12, textDecoration: "none" }}>
-                Book an appointment →
+                Book in person or by video →
               </a>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
@@ -820,6 +823,7 @@ export default function Home() {
             <a href="https://IndustrialDrip.Net" target="_blank" rel="noreferrer" style={{ color: "#f87171", textDecoration: "none", fontWeight: 600 }}>IndustrialDrip.Net →</a>
             <a href="tel:18333186426" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>1-833-E1-UNICO</a>
             <a href={BOOKING_URL} target="_blank" rel="noreferrer" style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>Book an appointment</a>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>Virtual appointments worldwide</a>
             <a href={OFFICE_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{OFFICE_ADDRESS}</a>
             <a href={SPRING_MAP_URL} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none", fontWeight: 600 }}>{SPRING_ADDRESS} (Sat &amp; Sun)</a>
             <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: GOLD, textDecoration: "none", fontWeight: 600 }}>{SUPPORT_EMAIL}</a>
