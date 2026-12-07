@@ -30,7 +30,27 @@ export type WorkItem = {
   ownDomain?: boolean;
 };
 
+// Order (Unico, 2026-12-07): Industrial Drip and Sabrina's first, then the others.
+// Industrial Drip is Unico's own company (also on the homepage under Our Companies),
+// listed here at his request.
 export const WORK: WorkItem[] = [
+  {
+    slug: "industrial-drip",
+    name: "Industrial Drip",
+    what: "PPE and safety gear store",
+    where: "Texas",
+    built: ["Online store with a searchable catalogue of 10,000+ products", "On-site helper that answers gear questions", "Shop by trade, brand and category"],
+    url: "https://industrialdrip.net",
+    ownDomain: true,
+  },
+  {
+    slug: "sabrinas-boarding-grooming",
+    name: "Sabrina's Boarding & Grooming",
+    what: "Pet boarding, day care and grooming",
+    where: "Willis, TX",
+    built: ["Services and prices for boarding, day care and grooming", "Stay and visit requests with a signed service agreement", "Client accounts with pet profiles, plus a tap-to-share UnicoCard"],
+    url: "https://sabrinapetcare.unicoos.app",
+  },
   {
     slug: "jl-effect",
     name: "J&L Effect",
