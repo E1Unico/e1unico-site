@@ -303,7 +303,7 @@ export default function Home() {
         <div className="glow-orb" style={{ width: 860, height: 860, background: GOLD, left: -300, top: -380, opacity: 0.13 }} />
         <div className="glow-orb glow-orb-2" style={{ width: 760, height: 760, background: BLUE, right: -260, bottom: -420, opacity: 0.13 }} />
         <div style={{ ...wrap, position: "relative", zIndex: 10 }}>
-          <p style={eyebrow}>Business launch &amp; consulting · Port Lavaca &amp; Spring, Texas</p>
+          <p style={eyebrow}>Business launch &amp; consulting · Port Lavaca &amp; Spring, Texas · Worldwide services 🌐</p>
           <h1 style={{ fontSize: "clamp(40px, 6.6vw, 78px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.04, marginTop: 18 }}>
             We launch the business.<br />
             <span style={{ color: GOLD }}>Then we hand you the system to run it.</span>
