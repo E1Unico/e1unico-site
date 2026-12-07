@@ -9,11 +9,12 @@ import { useState } from "react";
 // reaches Unico by Telegram, email and SMS exactly like every other lead —
 // no new inbox to watch.
 
+// Only windows we can keep. The line is staffed 7:30–9:30 PM, seven days a
+// week, so we do not offer daytime call-backs (Unico, 2026-12-07).
 const WINDOWS = [
-  "Weekday morning",
-  "Weekday afternoon",
-  "Evening, 7:30–9:30 PM",
-  "Weekend",
+  "Weekday evening, 7:30–9:30 PM",
+  "Weekend evening, 7:30–9:30 PM",
+  "Text me first, any time",
 ];
 
 const inputStyle: React.CSSProperties = {
@@ -40,7 +41,7 @@ export default function CallbackForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [biz, setBiz] = useState("");
-  const [when, setWhen] = useState(WINDOWS[2]);
+  const [when, setWhen] = useState(WINDOWS[0]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -86,7 +87,7 @@ export default function CallbackForm() {
           lineHeight: 1.55,
         }}
       >
-        Got it, {name.trim().split(" ")[0]}. We will call {phone.trim()} during {when.toLowerCase()}.
+        Got it, {name.trim().split(" ")[0]}. {when.startsWith("Text") ? `We will text ${phone.trim()} first, then call in the 7:30–9:30 PM window.` : `We will call ${phone.trim()} on a ${when.startsWith("Weekend") ? "weekend" : "weekday"} evening between 7:30 and 9:30 PM.`}
       </div>
     );
   }
@@ -112,7 +113,7 @@ export default function CallbackForm() {
             value={biz} onChange={e => setBiz(e.target.value)} style={inputStyle} />
         </div>
         <div>
-          <label htmlFor="cb-when" style={labelStyle}>Best time to call</label>
+          <label htmlFor="cb-when" style={labelStyle}>When should we reach you?</label>
           <select id="cb-when" name="when" value={when} onChange={e => setWhen(e.target.value)} style={inputStyle}>
             {WINDOWS.map(w => <option key={w}>{w}</option>)}
           </select>

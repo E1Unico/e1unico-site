@@ -84,7 +84,7 @@ const TIERS: Tier[] = [
 ];
 
 const FAQS = [
-  { q: "Is UnicoCare required?", a: "Yes. Every Launch Special launch includes 1 month of UnicoCare Essential free. After that, an active UnicoCare plan ($99/mo minimum) is required so your email + website stay live, secure, and supported." },
+  { q: "Is UnicoCare required?", a: "Yes. Every Launch Special includes 1 month of UnicoCare Essential free. After that, an active UnicoCare plan ($99/mo minimum) is required so your email + website stay live, secure, and supported." },
   { q: "Can I upgrade or downgrade later?", a: "Anytime. Move between Essential, Visible, AI, and Pro from your UnicoOS account. Changes apply the next billing cycle." },
   { q: "What is AEO?", a: "Answer Engine Optimization — making sure ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews can find, understand, and cite your business when people ask AI questions in your niche." },
   { q: "What if I already have hosting?", a: "We migrate it. Part of onboarding. You end up on one bill, one phone number, one team." },

@@ -21,6 +21,14 @@ const LINKS: LinkItem[] = [
   { label: "Contact", href: "#contact", color: "#d1d5db" },
   { label: "Open UnicoOS", href: "https://unicoos.app", color: "#818cf8", external: true },
   { label: "All Unico Apps", href: "/apps", color: "#818cf8" },
+  { label: "UnicoJam", href: "/unicojam", color: "#a78bfa" },
+  { label: "UnicoMusic", href: "/unicomusic", color: "#f9a8d4" },
+  { label: "UnicoTube", href: "/unicotube", color: "#fca5a5" },
+  { label: "UnicoClip", href: "/unicoclip", color: "#5eead4" },
+  { label: "UnicoWireless", href: "/unicowireless", color: "#7dd3fc" },
+  { label: "Unico3D", href: "/unico3d", color: "#fdba74" },
+  { label: "UnicoCard", href: "/unicocard", color: "#f0c96e" },
+  { label: "UniPersonal", href: "/unipersonal", color: "#6ee7b7" },
 ];
 
 export default function MobileMenu() {

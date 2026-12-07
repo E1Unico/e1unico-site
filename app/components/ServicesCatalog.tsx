@@ -20,7 +20,7 @@ export default function ServicesCatalog({ anchorId = "services-store" }: { ancho
           </div>
 
           {/* Flagship row */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20, marginBottom: 20 }}>
             {[
               { product: "launch-special", emoji: "🚀", title: "The Launch Special", tag: "Most Popular", price: priceLabel("launch-special"), sub: "State fee included", desc: "Entity formation, EIN, registered agent, logo, email, Google profile, UnicoOS + strategy session. Everything to launch.", highlight: true, orderPage: null },
               { product: "lite-website-app", emoji: "💻", title: "Lite Website / App", tag: "Get Online", price: "$2,000/mo", sub: "+ $2,500 setup", desc: "Professional website or mobile-ready web app. Clean design, fast, SEO-ready. Perfect for businesses that need a strong online presence fast.", highlight: false, orderPage: "/order/lite-website-app" },

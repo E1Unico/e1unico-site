@@ -12,7 +12,7 @@ import { priceLabel, priceAmount } from "../lib/pricing";
 export const metadata: Metadata = {
   title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
   description:
-    "BBB Accredited Texas launch firm. Filing, EIN, logo, email, Google profile and a website for $2,550 all in — then UnicoOS to actually run the business. Call 1-833-E1-UNICO.",
+    "BBB Accredited Texas launch firm. Filing, EIN, registered agent, logo, business email and Google profile for one price, state fee included — then UnicoOS to actually run the business. Call 1-833-E1-UNICO.",
   alternates: { canonical: "/" },
 };
 
@@ -24,9 +24,14 @@ export const metadata: Metadata = {
 // that already exist) and we ship software (UnicoOS) rather than hours.
 // So the page leads with launch → system, and publishes the price.
 //
-// The à la carte catalogue that used to live below moved to /services so this
-// page stops being a 40-card scroll; every checkout link still works there.
-// — rebuilt with Claude
+// The à la carte catalogue renders here and on /services from one component
+// (app/components/ServicesCatalog.tsx), and every company and app card from the
+// old homepage is still here: this page adds, it does not take away.
+//
+// What the Launch Special includes is exactly the eight items below plus the
+// first month of UnicoCare Essential. It does NOT include a website (Unico,
+// 2026-12-07); websites are sold separately in the catalogue. Keep the page,
+// the order page, the assistant script and the Stripe description in step.
 
 const GOLD = "#ffb020";
 const BLUE = "#4a7cff";
@@ -59,7 +64,7 @@ const osModules = [
 
 const stats = [
   { val: "BBB®", label: "Accredited Business" },
-  { val: "$2,550", label: "State Fee Included" },
+  { val: priceLabel("launch-special"), label: "State Fee Included" },
   { val: "7×", label: "Days a Week" },
   { val: "100%", label: "Texas Built" },
 ];
@@ -68,15 +73,15 @@ const launchSteps = [
   "LLC or corporation filed with the state",
   "EIN from the IRS and a registered agent",
   "Logo and business email on your domain",
-  "Google Business Profile set up and verified",
-  "A website built to get the phone to ring",
+  "Google Business Profile set up",
+  "A 1-on-1 strategy session to map out your launch",
 ];
 
 const runSteps = [
   "Every lead and customer in one list",
   "Send an estimate, convert it to an invoice, get paid",
   "Customers book themselves, reminders go out on their own",
-  "Edit your website whenever you want",
+  "Build and edit your website whenever you want",
   "Tap-to-share digital cards for the whole crew",
 ];
 
@@ -89,9 +94,43 @@ const theUsualDeal = [
 
 const whatYouGet = [
   "The company filed properly, with the EIN and registered agent handled",
-  "A website you can edit yourself, block by block, without calling anyone",
+  "A website builder you control, block by block, without calling anyone",
   "Customers, quotes, invoices, booking and texts in one app",
   "One dashboard showing revenue, pipeline and this week's jobs",
+];
+
+// Every company and app card the homepage carried before the 2026-12 rebuild,
+// with its original wording and links. The rebuild had folded these into one
+// summary card; they are all back.
+const familyCards: {
+  name: string; tag: string; desc: string; color: string; icon?: string; logo?: string;
+  primary: { label: string; href: string; external?: boolean };
+  secondary?: { label: string; href: string; external?: boolean };
+}[] = [
+  { name: "UnicoJam", tag: "AI Music Studio · Launching Soon", color: "#a78bfa", icon: "🎵",
+    desc: "Turn a prompt into a finished song — your genre, your words. One login across UnicoOS. Every genre welcome.",
+    primary: { label: "Join Waitlist", href: "/unicojam" }, secondary: { label: "Learn more →", href: "/unicojam" } },
+  { name: "UnicoMusic", tag: "Music Streaming · Launching Soon", color: "#f9a8d4", icon: "🎧",
+    desc: "Stream the music people make — publish straight from UnicoJam, reach listeners, and earn your share of ad revenue.",
+    primary: { label: "Join Waitlist", href: "/unicomusic" }, secondary: { label: "Learn more →", href: "/unicomusic" } },
+  { name: "UnicoTube", tag: "Video Platform · Launching Soon", color: "#fca5a5", icon: "▶️",
+    desc: "Your channel, your audience, your cut. Publish from UnicoClip, grow a real following, and earn from ad revenue.",
+    primary: { label: "Join Waitlist", href: "/unicotube" }, secondary: { label: "Learn more →", href: "/unicotube" } },
+  { name: "UnicoClip", tag: "Video Studio · Launching Soon", color: "#5eead4", icon: "🎬",
+    desc: "Turn footage, ideas, and your UnicoJam tracks into short videos in minutes — then publish straight to UnicoTube.",
+    primary: { label: "Join Waitlist", href: "/unicoclip" }, secondary: { label: "Learn more →", href: "/unicoclip" } },
+  { name: "UnicoWireless", tag: "Business Wireless · Coming Soon", color: "#7dd3fc", icon: "📶",
+    desc: "Team phone lines built into UnicoOS — one bill, one login, tied to your CRM and UniRo. Carrier-neutral, in development.",
+    primary: { label: "Join Waitlist", href: "/unicowireless" }, secondary: { label: "Learn more →", href: "/unicowireless" } },
+  { name: "Unico3D", tag: "3D Models for Makers · Early Access", color: "#fdba74", icon: "🧊",
+    desc: "A sentence or a photo becomes a 3D model, tagged for 3D print, CNC, leather or metal — STL / 3MF sized for your machine, SVG / DXF profiles for the laser. Part of UnicoOS, works on its own.",
+    primary: { label: "Get Early Access", href: "/unico3d" }, secondary: { label: "Learn more →", href: "/unico3d" } },
+  { name: "UnicoCard", tag: "Smart NFC Business Card · Live", color: "#f0c96e", icon: "💳",
+    desc: "One tap shares your contact and links, captures the lead into your CRM, and tracks every tap. Roadmap: provision your Unico Wireless eSIM.",
+    primary: { label: "Learn more", href: "/unicocard" }, secondary: { label: "Get on UnicoOS →", href: "https://unicoos.app", external: true } },
+  { name: "Industrial Drip", tag: "PPE & Safety Gear · E-Commerce", color: "#f87171", logo: "/industrial-drip-logo.jpg",
+    desc: "Premium personal protective equipment for industrial workers. Shipped fast, priced right.",
+    primary: { label: "Shop Now", href: "https://IndustrialDrip.Net", external: true }, secondary: { label: "IndustrialDrip.Net →", href: "https://IndustrialDrip.Net", external: true } },
 ];
 
 const osFeatures: { title: string; desc: string; path: React.ReactNode }[] = [
@@ -123,11 +162,11 @@ const credentials = [
 const faqs = [
   {
     q: "How long does a launch take?",
-    a: "About a week for everything we control. State filing times are set by Texas and can add a few days. We start within 24 hours of your order.",
+    a: "We start within 24 hours of your order. How soon it is finished depends mostly on state and IRS processing times, which we do not control. We tell you the current timeline on your first call and keep you posted at every step.",
   },
   {
-    q: "What is actually included in $2,550?",
-    a: "The filing, the EIN, a registered agent, your logo, business email on your domain, your Google Business Profile, a five-page website, and your first month of UnicoCare Essential. The state filing fee is inside that number.",
+    q: "What is actually included in the Launch Special?",
+    a: `LLC or corporation filing, your EIN, a registered agent for one year, a logo and brand kit, business email on your domain, your Google Business Profile, a 1-on-1 strategy session, and your first month of UnicoCare Essential, which includes UnicoOS Pro. The state filing fee is inside the ${priceLabel("launch-special")}. A website is not part of the Launch Special: add one from ${priceLabel("website-starter")}, or build your own in UnicoOS.`,
   },
   {
     q: "Do I own everything?",
@@ -139,7 +178,7 @@ const faqs = [
   },
   {
     q: "Can I reach a person during the day?",
-    a: "The phone line is staffed 7:30 to 9:30 PM, seven days a week. Outside those hours use the callback form below and we will call you back in the window you pick.",
+    a: "The phone line is staffed 7:30 to 9:30 PM, seven days a week. Outside those hours, leave your number in the callback form below and we will call you back during that evening window, or text you first if you prefer.",
   },
 ];
 
@@ -235,12 +274,15 @@ export default function Home() {
               <span style={{ display: "block", fontSize: 9, color: GOLD, lineHeight: 1, marginTop: 2, fontWeight: 700, letterSpacing: "0.15em" }}>CORPORATION</span>
             </span>
           </a>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, whiteSpace: "nowrap" }}>
             <a href="#how" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">How it works</a>
             <a href="#unicoos" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">UnicoOS</a>
             <a href="#pricing" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">Pricing</a>
             <Link href="/services" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden lg:block">All services</Link>
             <Link href="/work" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden md:block">Work</Link>
+            <Link href="/apps" style={{ fontSize: 13.5, color: "#a78bfa", textDecoration: "none", padding: "6px 12px", fontWeight: 600 }} className="hidden lg:block">Apps</Link>
+            <a href="#contact" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden xl:block">Contact</a>
+            <a href="tel:18333186426" style={{ fontSize: 13.5, color: GOLD, textDecoration: "none", padding: "6px 12px", fontWeight: 700 }} className="hidden 2xl:block">1-833-E1-UNICO</a>
             <a href="#proof" style={{ fontSize: 13.5, color: "#9ca3af", textDecoration: "none", padding: "6px 12px" }} className="hidden lg:block">Why trust us</a>
             <a href="#pricing" style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 13.5, padding: "10px 18px", borderRadius: 11, textDecoration: "none" }}>
               Start your launch
@@ -263,18 +305,31 @@ export default function Home() {
             <span style={{ color: GOLD }}>Then we hand you the system to run it.</span>
           </h1>
           <p style={lede}>
-            Filing, EIN, registered agent, logo, business email, Google profile and a website that
-            brings in calls. Then UnicoOS, so you are not paying four vendors to keep the thing alive.
+            Filing, EIN, registered agent, logo, business email and your Google profile, handled for
+            you. Then UnicoOS, so you are not paying four vendors to keep the thing alive.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 34 }}>
             <a href="#pricing" style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
-              Start your launch · $2,550
+              Start your launch · {priceLabel("launch-special")}
+            </a>
+            <a href="tel:18333186426" style={{ border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", color: "white", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
+              Call 1-833-E1-UNICO
             </a>
             <a href="#film" style={{ border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", color: "white", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
               Watch the 22-second tour
             </a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 40 }}>
+            <a href="https://www.bbb.org/us/tx/spring/profile/business-consultant/e1-unico-corporation-0915-90076784/" target="_blank" rel="nofollow"
+              style={{ display: "inline-flex", alignItems: "center", gap: 10, border: "1px solid rgba(255,176,32,0.3)", background: "rgba(255,176,32,0.08)", borderRadius: 999, padding: "6px 15px", textDecoration: "none" }}>
+              <Image src="https://seal-houston.bbb.org/customer-reviews/badge-10-bbb-90076784.png" alt="BBB" width={40} height={28} style={{ height: 26, width: "auto" }} unoptimized />
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: GOLD }}>BBB® Accredited Business · see our profile</span>
+            </a>
+            <Link href="/trust" style={{ display: "inline-flex", alignItems: "center", gap: 8, border: "1px solid rgba(74,124,255,0.35)", background: "rgba(74,124,255,0.08)", borderRadius: 999, padding: "8px 15px", fontSize: 13.5, fontWeight: 700, color: "#9db6ff", textDecoration: "none" }}>
+              Registered in SAM.gov · Trust &amp; Compliance →
+            </Link>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 10 }}>
             {["BBB Accredited", "Registered in SAM.gov", "LEI issued (GLEIF)", "Texas built and based"].map(t => (
               <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid ${LINE}`, background: "rgba(255,255,255,0.03)", borderRadius: 999, padding: "8px 15px", fontSize: 13.5, fontWeight: 600, color: "#c8cad6" }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c07e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
@@ -340,7 +395,7 @@ export default function Home() {
       <section id="services" style={sectionPad}>
         <div style={wrap}>
           <p style={eyebrow}>How it works</p>
-          <h2 style={h2Style}>Two steps. About a week.</h2>
+          <h2 style={h2Style}>Two steps. We start within 24 hours.</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20, marginTop: 38 }}>
             <div style={{ ...cardBase, borderColor: "rgba(255,176,32,0.28)", padding: "30px 28px" }}>
               <p style={{ ...eyebrow, color: GOLD, fontSize: 13 }}>Step one · we do this</p>
@@ -379,7 +434,7 @@ export default function Home() {
         <div style={wrap}>
           <p style={{ ...eyebrow, color: BLUE }}>UnicoOS · included with every launch</p>
           <h2 style={h2Style}>Your entire business. One app.</h2>
-          <p style={lede}>This is the part other agencies do not have. Watch what you get on day one.</p>
+          <p style={lede}>This is the part other agencies do not have. Here is the idea in 23 seconds.</p>
           <div style={{ marginTop: 32, border: "1px solid rgba(255,255,255,0.16)", borderRadius: 18, overflow: "hidden", background: "#000", boxShadow: "0 40px 90px rgba(0,0,0,0.6)" }}>
             <video
               src="/video/unicoos-demo.mp4"
@@ -389,7 +444,7 @@ export default function Home() {
               style={{ width: "100%", height: "auto", display: "block" }}
             />
           </div>
-          <p style={{ marginTop: 16, fontSize: 14, color: MUT2, fontWeight: 600 }}>29 seconds · recorded with sample data</p>
+          <p style={{ marginTop: 16, fontSize: 14, color: MUT2, fontWeight: 600 }}>23 seconds · animated overview with sample data, not a screen recording</p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 16, marginTop: 40 }}>
             {osFeatures.map(f => (
@@ -430,6 +485,9 @@ export default function Home() {
           <p style={{ ...eyebrow, color: GOLD }}>The E1 Unico family</p>
           <h2 style={h2Style}>Our companies.</h2>
           <p style={lede}>Everything we build and run, in one place.</p>
+          <p style={{ marginTop: 14, fontSize: 15.5 }}>
+            <Link href="/apps" style={{ color: "#a78bfa", fontWeight: 700, textDecoration: "none" }}>Explore the whole Unico app ecosystem →</Link>
+          </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20, marginTop: 34 }}>
             <div className="card-lift" style={{ ...cardBase, borderColor: "rgba(255,176,32,0.28)" }}>
               <Image src="/e1unico-logo.jpg" alt="E1 Unico Corporation" width={64} height={64}
@@ -457,16 +515,36 @@ export default function Home() {
                   style={{ color: BLUE, fontWeight: 700, fontSize: 14.5, textDecoration: "none" }}>UnicoOS.app →</a>
               </div>
             </div>
-            <div className="card-lift" style={cardBase}>
-              <div style={{ width: 64, height: 64, borderRadius: 14, background: "linear-gradient(135deg,#a78bfa,#7c3aed)", marginBottom: 18 }} />
-              <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>The Unico apps</p>
-              <p style={{ fontSize: 12.5, color: "#a78bfa", fontWeight: 600, marginBottom: 12 }}>UnicoJam · UnicoMusic · UnicoTube · UnicoClip · UnicoWireless · Unico3D · UnicoCard</p>
+            {familyCards.map(c => (
+              <div key={c.name} className="card-lift" style={{ ...cardBase, borderColor: `${c.color}55` }}>
+                {c.logo ? (
+                  <Image src={c.logo} alt={c.name} width={160} height={60}
+                    style={{ height: 52, width: "auto", objectFit: "contain", borderRadius: 10, background: "white", padding: 6, marginBottom: 18 }} />
+                ) : (
+                  <div aria-hidden style={{ width: 64, height: 64, borderRadius: 14, background: `${c.color}26`, border: `1px solid ${c.color}55`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, marginBottom: 18 }}>{c.icon}</div>
+                )}
+                <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>{c.name}</p>
+                <p style={{ fontSize: 12.5, color: c.color, fontWeight: 600, marginBottom: 12 }}>{c.tag}</p>
+                <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>{c.desc}</p>
+                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                  <a href={c.primary.href} {...(c.primary.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    style={{ background: c.color, color: "#0b0b12", fontWeight: 700, fontSize: 14.5, padding: "11px 20px", borderRadius: 10, textDecoration: "none" }}>{c.primary.label}</a>
+                  {c.secondary && (
+                    <a href={c.secondary.href} {...(c.secondary.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      style={{ color: c.color, fontWeight: 700, fontSize: 14.5, textDecoration: "none" }}>{c.secondary.label}</a>
+                  )}
+                </div>
+              </div>
+            ))}
+            <div className="card-lift" style={{ ...cardBase, borderColor: "rgba(255,176,32,0.28)", background: "linear-gradient(145deg, rgba(255,176,32,0.07), rgba(124,58,237,0.08)), #0d0e16" }}>
+              <div aria-hidden style={{ width: 64, height: 64, borderRadius: 14, background: "linear-gradient(135deg,#c9a84c,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, marginBottom: 18 }}>🎨</div>
+              <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>Custom UnicoOS</p>
+              <p style={{ fontSize: 12.5, color: GOLD, fontWeight: 600, marginBottom: 12 }}>White-Label Business Platform · From $2,000/mo</p>
               <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>
-                The wider ecosystem, from AI music to tap-to-share cards. Some are live, some are in development.
+                Want your own branded Business OS? We build UnicoOS under your name, logo, and domain. You own it.
               </p>
-              <Link href="/apps" style={{ color: "#a78bfa", fontWeight: 700, fontSize: 14.5, textDecoration: "none" }}>
-                Explore the whole ecosystem →
-              </Link>
+              <BuyButton product="custom-unicoos" label="Order now →"
+                style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 14.5, padding: "11px 20px", borderRadius: 10, border: "none", cursor: "pointer" }} />
             </div>
           </div>
         </div>
@@ -486,15 +564,15 @@ export default function Home() {
               <span style={{ alignSelf: "flex-start", fontSize: 11.5, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", background: GOLD, color: "#120c00", padding: "5px 11px", borderRadius: 999, marginBottom: 14 }}>Most popular</span>
               <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>The Launch Special</p>
               <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>{priceLabel("launch-special")}</p>
-              <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One payment, state filing fee included. Then UnicoCare from $99/mo.</p>
+              <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One payment, state filing fee included. Then UnicoCare from {priceLabel("unicocare-essential")}.</p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
                   "LLC or corporation filing",
-                  "EIN and registered agent",
-                  "Logo and business email",
+                  "EIN and registered agent (1 year)",
+                  "Logo, brand kit and business email",
                   "Google Business Profile",
-                  "Five-page website",
-                  "First month of UnicoCare free",
+                  "1-on-1 strategy session",
+                  "First month of UnicoCare Essential free, UnicoOS Pro included",
                 ]} icon="check" />
               </div>
               <div style={{ marginTop: 26 }}>
@@ -510,10 +588,10 @@ export default function Home() {
               <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One time. You already have the company.</p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
-                  "Five pages, written and built",
-                  "Mobile first, fast, indexable",
-                  "Click to call and text",
-                  "Editable in UnicoOS after",
+                  "Home, About, Services, Contact and one custom page",
+                  "Mobile first and fast",
+                  "Click to call from every page",
+                  "Hosting and care from UnicoCare",
                 ]} icon="check" />
               </div>
               <div style={{ marginTop: 26 }}>
@@ -534,24 +612,25 @@ export default function Home() {
               </p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
-                  "Hosting and maintenance",
-                  "Content edits each month",
+                  "Business email and website hosting",
+                  "SSL, daily backups, uptime monitoring",
                   "UnicoOS Pro access",
-                  "Priority support",
+                  "One support ticket a month",
                 ]} icon="check" />
               </div>
               <div style={{ marginTop: 26 }}>
-                <BuyButton product="unicocare-essential" label="Start Essential — $99/mo"
+                <BuyButton product="unicocare-essential" label={`Start Essential — ${priceLabel("unicocare-essential")}`}
                   style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.16)", color: "white", fontWeight: 700, fontSize: 16, padding: "15px 24px", borderRadius: 12, cursor: "pointer" }} />
               </div>
             </div>
           </div>
 
           <p style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 16, color: MUT, fontSize: 15.5, marginTop: 28, lineHeight: 1.6, maxWidth: "80ch" }}>
-            The Texas state filing fee is inside the $2,550, so nothing is added at checkout. Your first
-            month of UnicoCare Essential is free, and an active plan from $99/mo is required after that
-            to keep your website and business email hosted and supported. We say this here so it is not
-            a surprise later.
+            The Texas state filing fee is inside the {priceLabel("launch-special")}, so nothing is added at checkout. Your first
+            month of UnicoCare Essential is free, and an active plan from {priceLabel("unicocare-essential")} is required after that
+            to keep your business email and website hosted and supported. A website is not part of the
+            Launch Special; add one from {priceLabel("website-starter")} below. We say all of this here so it is not a
+            surprise later.
           </p>
 
           <p style={{ marginTop: 22, fontSize: 15.5 }}>
@@ -608,10 +687,16 @@ export default function Home() {
           </div>
 
           <p style={{ color: MUT2, fontSize: 14, marginTop: 36 }}>
-            Verify both:{" "}
+            Verify it yourself:{" "}
             <a href="https://www.bbb.org/us/tx/spring/profile/business-consultant/e1-unico-corporation-0915-90076784/" target="_blank" rel="noreferrer" style={{ color: MUT, fontWeight: 600 }}>BBB profile</a>
             {" · "}
             <a href="https://sam.gov/entity/YSEHX6CMMWA9" target="_blank" rel="noreferrer" style={{ color: MUT, fontWeight: 600 }}>SAM.gov entity</a>
+            {" · "}
+            <a href="https://www.gleif.org/en/lei-data/search" target="_blank" rel="noreferrer" style={{ color: MUT, fontWeight: 600 }}>LEI 25490045C323WM1H6539 at GLEIF.org</a>
+            {" · "}
+            <Link href="/trust" style={{ color: MUT, fontWeight: 600 }}>Trust &amp; Compliance</Link>
+            {" · "}
+            <a href="https://www.bbb.org/houston/customer-reviews/business-consultant/e1-unico-corporation-in-spring-tx-90076784/add/" target="_blank" rel="nofollow" style={{ color: GOLD, fontWeight: 600 }}>Leave a BBB review →</a>
           </p>
         </div>
       </section>
@@ -640,8 +725,8 @@ export default function Home() {
             <p style={eyebrow}>Talk to us</p>
             <h2 style={{ ...h2Style, fontSize: "clamp(30px,4.6vw,48px)" }}>Let&apos;s build your empire.</h2>
             <p style={lede}>
-              Call during the evening window, or leave a number and pick a time. Either way you talk to
-              the person who does the work.
+              Call during the evening window, or leave your number and we call you back in it. Either
+              way you talk to the person who does the work.
             </p>
             <div style={{ marginTop: 28 }}>
               <p style={eyebrow}>Phone · 7:30–9:30 PM, 7 days</p>
@@ -660,10 +745,16 @@ export default function Home() {
             <p style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 16, color: MUT, fontSize: 15.5, marginTop: 26 }}>
               4402 Rosegate Dr, Spring, TX 77373
             </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26 }}>
+              <BuyButton product="launch-special" label={`Order the Launch Special — ${priceLabel("launch-special")}`}
+                style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 15.5, padding: "14px 22px", borderRadius: 12, border: "none", cursor: "pointer" }} />
+              <BuyButton product="custom-unicoos" label="Get Custom UnicoOS — $2,000/mo"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.16)", color: "white", fontWeight: 700, fontSize: 15.5, padding: "14px 22px", borderRadius: 12, cursor: "pointer" }} />
+            </div>
           </div>
           <div style={{ ...cardBase, borderRadius: 20, padding: "clamp(26px,4vw,38px)" }}>
             <h3 style={{ fontSize: 22, fontWeight: 900, letterSpacing: "-0.02em", marginBottom: 6 }}>Request a callback</h3>
-            <p style={{ color: MUT, fontSize: 15, marginBottom: 20 }}>Pick a window. We call you.</p>
+            <p style={{ color: MUT, fontSize: 15, marginBottom: 20 }}>Leave your number. We call you in the evening window.</p>
             <CallbackForm />
           </div>
         </div>
