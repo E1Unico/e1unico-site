@@ -191,3 +191,16 @@ export async function notifyUnicoOSEvent(ev: E1UnicoEvent, env: Env = process.en
 export function looksLikeEmail(raw: unknown): boolean {
   return typeof raw === "string" && EMAIL_RE.test(raw.trim());
 }
+
+const TITLE_WORDS: Record<string, string> = { llc: "LLC", ein: "EIN", dba: "DBA", seo: "SEO", ai: "AI", unicoos: "UnicoOS", unicocare: "UnicoCare", unicotrust: "UnicoTrust" };
+
+/** "launch-special" → "Launch Special", "llc-formation" → "LLC Formation": a checkout slug as a person would read it. */
+export function productTitle(slug: unknown): string {
+  return String(slug || "")
+    .trim()
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((w) => TITLE_WORDS[w.toLowerCase()] || w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")
+    .slice(0, 120);
+}

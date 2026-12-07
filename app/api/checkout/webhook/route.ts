@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { SUPPORT_EMAIL } from "../../../../lib/contact";
-import { notifyUnicoOSEvent } from "../../../../lib/notify-unicoos";
+import { notifyUnicoOSEvent, productTitle } from "../../../../lib/notify-unicoos";
 
 export const runtime = "nodejs";
 
@@ -160,7 +160,7 @@ Reach out within 24 hours.`;
       name: session.customer_details?.name || undefined,
       email: session.customer_details?.email || undefined,
       phone: session.customer_details?.phone || undefined,
-      interest: session.metadata?.product || undefined,
+      interest: productTitle(session.metadata?.product) || undefined,
       details: session.mode === "subscription" ? "Monthly subscription, first payment" : undefined,
       value: session.amount_total != null ? session.amount_total / 100 : undefined,
       ref: session.id,

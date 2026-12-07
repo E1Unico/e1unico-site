@@ -68,6 +68,9 @@ ok(`a hanging UnicoOS gives up after ~${TIMEOUT_MS}ms and returns false`, slow =
   ok("unknown product → nothing sent", e1unicoEventBody({ product: "unicojam", email: "a@b.co" }, true) === null);
   ok("long fields are capped", e1unicoEventBody({ product: "e1unico", email: "a@b.co", name: "x".repeat(500), details: "y".repeat(5000) }, false).useCase.length === 1000);
 
+  const { productTitle } = await import("../lib/notify-unicoos.ts");
+  ok("productTitle: slugs read like names", productTitle("launch-special") === "Launch Special" && productTitle("llc-formation") === "LLC Formation" && productTitle("unicocare-essential") === "UnicoCare Essential" && productTitle("custom-unicoos") === "Custom UnicoOS" && productTitle(undefined) === "");
+
   calls.length = 0;
   ok("events: off → false and no request", (await notifyUnicoOSEvent({ product: "e1unico", email: "a@b.co" }, { E1UNICO_SYNC_SECRET: SECRET }, fakeFetch(200))) === false && calls.length === 0);
   ok("on, no secret: a lead goes out without the secret header", (await notifyUnicoOSEvent({ product: "e1unico", phone: "3615550100" }, ON, fakeFetch(200))) === true && !("x-e1unico-secret" in calls.at(-1).init.headers));
