@@ -6,7 +6,7 @@ import { WORK } from "../../lib/work";
 export const metadata: Metadata = {
   title: "Work We Have Shipped — E1 Unico Corporation",
   description:
-    "Live client websites E1 Unico built for Texas businesses: Ultra Plant Services, J&L Effect and ChopiMex Bordados.",
+    "Live client websites E1 Unico built for Texas businesses: J&L Effect and ChopiMex Bordados.",
   alternates: { canonical: "/work" },
 };
 

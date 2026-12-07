@@ -6,6 +6,7 @@ import MobileMenu from "./components/MobileMenu";
 import CallbackForm from "./components/CallbackForm";
 import { SUPPORT_EMAIL } from "../lib/contact";
 import { WORK } from "../lib/work";
+import ServicesCatalog from "./components/ServicesCatalog";
 
 export const metadata: Metadata = {
   title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
@@ -32,6 +33,35 @@ const MUT = "#9195aa";
 const MUT2 = "#6e7287";
 const LINE = "rgba(255,255,255,0.10)";
 const PANEL = "#0d0e16";
+
+// Restored 2026-12 after the rebuild dropped them from the homepage. The
+// homepage is meant to grow, not shrink: everything that was here before is
+// here again, alongside the new sections.
+const includedInLaunch = [
+  { title: "Business Entity Formation", desc: "LLC or Corporation filed with the state — we handle every form" },
+  { title: "EIN / Federal Tax ID", desc: "Your business tax ID, ready to open accounts and hire" },
+  { title: "Registered Agent (1 Year)", desc: "Official documents received for you, address stays private" },
+  { title: "Logo + Brand Kit", desc: "Professional logo and brand identity from day one" },
+  { title: "Business Email", desc: "you@yourbusiness.com — not a Gmail" },
+  { title: "Google Business Profile", desc: "Show up on Google Maps, get found by local customers" },
+  { title: "UnicoOS Pro — 1 Mo Free", desc: "Run your entire business from one platform" },
+  { title: "1-on-1 Strategy Session", desc: "We map out your launch plan together" },
+];
+
+const osModules = [
+  "CRM & Sales Pipeline", "PowUni Social Network", "UniRo AI Receptionist",
+  "App Store — 40+ Modules", "UniHub Integrations", "UniBook Accounting",
+  "HSE Safety Module", "TruckOS + Fleet",
+  "Insurance CRM & Rater", "Restaurant Manager",
+  "Equipment Rentals", "UniGovCon + Proposals",
+];
+
+const stats = [
+  { val: "BBB®", label: "Accredited Business" },
+  { val: "$2,350", label: "State Fee Included" },
+  { val: "7×", label: "Days a Week" },
+  { val: "100%", label: "Texas Built" },
+];
 
 const launchSteps = [
   "LLC or corporation filed with the state",
@@ -251,6 +281,15 @@ export default function Home() {
               </span>
             ))}
           </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 16, marginTop: 40 }}>
+            {stats.map(st => (
+              <div key={st.label} style={{ border: `1px solid ${LINE}`, borderRadius: 14, background: PANEL, padding: "18px 20px", minWidth: 0 }}>
+                <p style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-0.02em" }}>{st.val}</p>
+                <p style={{ color: MUT, fontSize: 13.5, fontWeight: 600, marginTop: 4 }}>{st.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -313,6 +352,24 @@ export default function Home() {
               <Bullets items={runSteps} icon="blue" />
             </div>
           </div>
+
+          <div style={{ marginTop: 56 }}>
+            <p style={{ ...eyebrow, color: GOLD }}>Everything in the 2K Special</p>
+            <h3 style={{ fontSize: "clamp(24px,3.4vw,34px)", fontWeight: 900, letterSpacing: "-0.025em", marginTop: 12, marginBottom: 24 }}>
+              Eight things, one price.
+            </h3>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 16 }}>
+              {includedInLaunch.map(it => (
+                <div key={it.title} className="card-lift" style={{ border: `1px solid ${LINE}`, borderRadius: 14, background: PANEL, padding: 20, minWidth: 0 }}>
+                  <div style={{ width: 34, height: 34, borderRadius: 10, background: "rgba(255,176,32,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 13 }}>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
+                  </div>
+                  <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 5 }}>{it.title}</h4>
+                  <p style={{ color: MUT, fontSize: 14, lineHeight: 1.5 }}>{it.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -343,6 +400,73 @@ export default function Home() {
                 <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.5 }}>{f.desc}</p>
               </div>
             ))}
+          </div>
+
+          <div style={{ marginTop: 44 }}>
+            <p style={{ ...eyebrow, color: BLUE }}>And the rest of the platform</p>
+            <h3 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 900, letterSpacing: "-0.025em", marginTop: 12, marginBottom: 20 }}>
+              Forty-plus modules, switched on as you need them.
+            </h3>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              {osModules.map(m => (
+                <span key={m} style={{ border: `1px solid ${LINE}`, background: "rgba(74,124,255,0.07)", borderRadius: 999, padding: "9px 16px", fontSize: 14.5, fontWeight: 600, color: "#d3d5e0" }}>
+                  {m}
+                </span>
+              ))}
+            </div>
+            <p style={{ marginTop: 20, fontSize: 15.5 }}>
+              <a href="https://unicoos.app" target="_blank" rel="noreferrer" style={{ color: BLUE, fontWeight: 700, textDecoration: "none" }}>
+                Open UnicoOS →
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── OUR COMPANIES ── */}
+      <section id="companies" style={sectionPad}>
+        <div style={wrap}>
+          <p style={{ ...eyebrow, color: GOLD }}>The E1 Unico family</p>
+          <h2 style={h2Style}>Our companies.</h2>
+          <p style={lede}>Everything we build and run, in one place.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20, marginTop: 34 }}>
+            <div className="card-lift" style={{ ...cardBase, borderColor: "rgba(255,176,32,0.28)" }}>
+              <Image src="/e1unico-logo.jpg" alt="E1 Unico Corporation" width={64} height={64}
+                style={{ width: 64, height: 64, objectFit: "contain", borderRadius: 14, background: "white", padding: 6, marginBottom: 18 }} />
+              <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>E1 Unico Corporation</p>
+              <p style={{ fontSize: 12.5, color: GOLD, fontWeight: 600, marginBottom: 12 }}>Business Launch &amp; Consulting · BBB Accredited</p>
+              <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>
+                All-in-one business launch. The 2K Special gets you registered, branded and operating.
+              </p>
+              <BuyButton product="2k-special" label="Order now →"
+                style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 14.5, padding: "11px 20px", borderRadius: 10, border: "none", cursor: "pointer" }} />
+            </div>
+            <div className="card-lift" style={{ ...cardBase, borderColor: "rgba(74,124,255,0.3)", background: "rgba(74,124,255,0.06)" }}>
+              <Image src="/unicoos-logo.jpg" alt="UnicoOS" width={64} height={64}
+                style={{ width: 64, height: 64, objectFit: "contain", borderRadius: 14, background: "white", padding: 6, marginBottom: 18 }} />
+              <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>UnicoOS</p>
+              <p style={{ fontSize: 12.5, color: BLUE, fontWeight: 600, marginBottom: 12 }}>Business Operating System · SaaS Platform</p>
+              <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>
+                The all-in-one platform to run every part of your business — CRM, AI, accounting, safety, fleet and more.
+              </p>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                <a href="https://unicoos.app/register" target="_blank" rel="noreferrer"
+                  style={{ background: BLUE, color: "white", fontWeight: 700, fontSize: 14.5, padding: "11px 20px", borderRadius: 10, textDecoration: "none" }}>Try free →</a>
+                <a href="https://unicoos.app" target="_blank" rel="noreferrer"
+                  style={{ color: BLUE, fontWeight: 700, fontSize: 14.5, textDecoration: "none" }}>UnicoOS.app →</a>
+              </div>
+            </div>
+            <div className="card-lift" style={cardBase}>
+              <div style={{ width: 64, height: 64, borderRadius: 14, background: "linear-gradient(135deg,#a78bfa,#7c3aed)", marginBottom: 18 }} />
+              <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>The Unico apps</p>
+              <p style={{ fontSize: 12.5, color: "#a78bfa", fontWeight: 600, marginBottom: 12 }}>UnicoJam · UnicoMusic · UnicoTube · UnicoClip · UnicoWireless · Unico3D · UnicoCard</p>
+              <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>
+                The wider ecosystem, from AI music to tap-to-share cards. Some are live, some are in development.
+              </p>
+              <Link href="/apps" style={{ color: "#a78bfa", fontWeight: 700, fontSize: 14.5, textDecoration: "none" }}>
+                Explore the whole ecosystem →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -437,6 +561,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FULL CATALOGUE (same component /services renders) ── */}
+      <ServicesCatalog anchorId="services-store" />
+
       {/* ── PROOF ── */}
       <section id="proof" style={{ ...sectionPad, background: "#12131d", borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
         <div style={wrap}>
@@ -453,7 +580,7 @@ export default function Home() {
           <div style={{ marginTop: 48 }}>
             <p style={{ ...eyebrow, color: GOLD }}>Work we have shipped</p>
             <h3 style={{ fontSize: "clamp(24px,3.4vw,34px)", fontWeight: 900, letterSpacing: "-0.025em", marginTop: 12, marginBottom: 8 }}>
-              Three Texas businesses, live right now.
+              Texas businesses, live right now.
             </h3>
             <p style={{ color: MUT, fontSize: 16, maxWidth: "58ch" }}>
               Click any of them. We would rather you judged the work than took our word for it.

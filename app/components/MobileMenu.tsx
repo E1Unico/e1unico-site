@@ -14,6 +14,8 @@ const LINKS: LinkItem[] = [
   { label: "UnicoOS", href: "#unicoos", color: "#4a7cff" },
   { label: "Pricing", href: "#pricing", color: "#ffb020" },
   { label: "Our work", href: "/work", color: "#ffb020" },
+  { label: "Our Companies", href: "#companies", color: "#d1d5db" },
+  { label: "All services store", href: "#services-store", color: "#d1d5db" },
   { label: "All services & prices", href: "/services", color: "#d1d5db" },
   { label: "Why trust us", href: "#proof", color: "#d1d5db" },
   { label: "Contact", href: "#contact", color: "#d1d5db" },

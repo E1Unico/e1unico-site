@@ -7,6 +7,9 @@
 // a visitor can click through and judge. Numbers go in only when a client
 // gives us one we can stand behind.
 //
+// Ultra Plant Services is deliberately not listed either — Unico asked for it
+// off the public portfolio (2026-12). Leave it off.
+//
 // DELIBERATELY NOT LISTED — these are built and deployed but are not shipped
 // client work, and putting them here would be claiming something untrue:
 //   loscharritos.vercel.app   carries a DEMO banner: "Preview site for Los
@@ -28,15 +31,6 @@ export type WorkItem = {
 };
 
 export const WORK: WorkItem[] = [
-  {
-    slug: "ultra-plant-services",
-    name: "Ultra Plant Services",
-    what: "Industrial services, safety and staffing",
-    where: "Texas",
-    built: ["Multi-service site on its own domain", "Service pages for industrial, safety and staffing", "Second domain pointed at the main site"],
-    url: "https://www.ultraplantservices.com",
-    ownDomain: true,
-  },
   {
     slug: "jl-effect",
     name: "J&L Effect",
