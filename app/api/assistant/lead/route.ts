@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { notifyUnicoOS } from "../../../../lib/notify-unicoos";
+import { notifyUnicoOS, notifyUnicoOSEvent, looksLikeEmail } from "../../../../lib/notify-unicoos";
 import { SUPPORT_EMAIL } from "../../../../lib/contact";
 
 export const runtime = "nodejs";
@@ -140,14 +140,21 @@ Problem: ${problem || "(none)"}
 — reply via Telegram or call back.`;
 
   // Try every available channel — each delivers independently.
+  const contactIsEmail = looksLikeEmail(contact);
+  const viaWidgetEmail = contactIsEmail && source !== "homepage-callback";
+
   const results = await Promise.allSettled([
     notifyTelegram(text),
     notifyResend(`✨ e1unico.com lead — ${name}`, html),
     notifyTwilioSms(sms),
     notifyWebhook({ name, contact, problem, page, source, when, transcript }),
-    // UnicoOS lead inbox (S14) — only when the visitor left an email (a phone-only
-    // lead stays here); off unless UNICOOS_LEADS_ENABLED=1 + UNICOOS_URL.
-    notifyUnicoOS({ product: "askunico", email: contact, name, source, useCase: problem }),
+    // UnicoOS lead inbox (S14) — off unless UNICOOS_LEADS_ENABLED=1 + UNICOOS_URL.
+    // A homepage call-back, or any lead that left a phone number instead of an
+    // email, goes to the E1Unico.com board in the CRM (2026-12-07) so it is not
+    // lost when the alert is missed. A widget lead with an email keeps the path above.
+    viaWidgetEmail
+      ? notifyUnicoOS({ product: "askunico", email: contact, name, source, useCase: problem })
+      : notifyUnicoOSEvent({ product: "e1unico", name, ...(contactIsEmail ? { email: contact } : { phone: contact }), interest: source === "homepage-callback" ? "Call back" : "Ask Unico", details: problem, source }),
   ]);
 
   const delivered = results.some(r => r.status === "fulfilled" && r.value === true);

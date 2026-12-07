@@ -71,7 +71,7 @@ export default function Image() {
             Real Businesses.
           </div>
           <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: "#9ca3af" }}>
-            The 2K Special · UnicoOS · and the whole Unico app ecosystem.
+            The Launch Special · UnicoOS · and the whole Unico app ecosystem.
           </div>
         </div>
 

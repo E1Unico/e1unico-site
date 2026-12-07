@@ -2,10 +2,11 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import OrderForm from "./form";
+import { priceLabel } from "../../../lib/pricing";
 
 export const metadata: Metadata = {
-  title: "Order The 2K Special — E1 Unico Corporation",
-  description: "Get your business launched for $2,000. Entity formation, branding, email, Google profile, UnicoOS, and strategy session. BBB Accredited.",
+  title: "Order The Launch Special — E1 Unico Corporation",
+  description: "Get your business launched for one price, state filing fee included. Entity formation, branding, email, Google profile, UnicoOS, and strategy session. BBB Accredited.",
 };
 
 const included = [
@@ -36,12 +37,12 @@ export default function TwoKSpecialPage() {
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span style={{ display: "inline-block", background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.3)", color: "#c9a84c", fontSize: 11, fontWeight: 700, padding: "4px 14px", borderRadius: 999, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 16 }}>Our Signature Service</span>
           <h1 style={{ fontSize: "clamp(32px, 6vw, 56px)", fontWeight: 900, lineHeight: 1.1, marginBottom: 12 }}>
-            The <span style={{ background: "linear-gradient(135deg, #f0c96e, #c9a84c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>2K Special</span>
+            The <span style={{ background: "linear-gradient(135deg, #f0c96e, #c9a84c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Launch Special</span>
           </h1>
           <p style={{ color: "#9ca3af", fontSize: 16, maxWidth: 520, margin: "0 auto" }}>Everything you need to launch a real business — handled for you. One-time launch fee + UnicoCare from $99/mo to keep you online (1st month free).</p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "start" }} className="lg:grid-cols-2 grid-cols-1">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 40, alignItems: "start" }} className="lg:grid-cols-2 grid-cols-1">
           {/* What's included */}
           <div>
             <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 20, color: "white" }}>What&apos;s Included</h2>
@@ -68,10 +69,10 @@ export default function TwoKSpecialPage() {
           <div>
             <div style={{ background: "linear-gradient(145deg, rgba(201,168,76,0.12), rgba(79,70,229,0.12))", border: "1px solid rgba(201,168,76,0.25)", borderRadius: 24, padding: "28px 24px" }}>
               <div style={{ textAlign: "center", marginBottom: 24 }}>
-                <p style={{ fontSize: 42, fontWeight: 900, color: "white", lineHeight: 1 }}>$2,350</p>
+                <p style={{ fontSize: 42, fontWeight: 900, color: "white", lineHeight: 1 }}>{priceLabel("launch-special")}</p>
                 <p style={{ color: "#6b7280", fontSize: 13, marginTop: 4 }}>One-time launch fee · State filing fee included<br/>then UnicoCare from $99/mo (1st month free)</p>
               </div>
-              <OrderForm product="2K Special" price="$2,000" />
+              <OrderForm product="Launch Special" price={priceLabel("launch-special")} />
               <div style={{ marginTop: 16, padding: "12px 14px", background: "rgba(99,102,241,0.10)", border: "1px solid rgba(99,102,241,0.30)", borderRadius: 12 }}>
                 <p style={{ fontSize: 12, color: "#a5b4fc", fontWeight: 700, marginBottom: 4 }}>🛟 Includes 1 month UnicoCare Essential</p>
                 <p style={{ fontSize: 11.5, color: "#9ca3af", lineHeight: 1.5 }}>

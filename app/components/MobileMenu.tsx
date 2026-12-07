@@ -10,9 +10,17 @@ import { useEffect, useState } from "react";
 type LinkItem = { label: string; href: string; color?: string; external?: boolean };
 
 const LINKS: LinkItem[] = [
-  { label: "The 2K Special", href: "#services", color: "#c9a84c" },
+  { label: "How it works", href: "#how", color: "#ffb020" },
+  { label: "UnicoOS", href: "#unicoos", color: "#4a7cff" },
+  { label: "Pricing", href: "#pricing", color: "#ffb020" },
+  { label: "Our work", href: "/work", color: "#ffb020" },
+  { label: "Our Companies", href: "#companies", color: "#d1d5db" },
+  { label: "All services store", href: "#services-store", color: "#d1d5db" },
+  { label: "All services & prices", href: "/services", color: "#d1d5db" },
+  { label: "Why trust us", href: "#proof", color: "#d1d5db" },
+  { label: "Contact", href: "#contact", color: "#d1d5db" },
+  { label: "Open UnicoOS", href: "https://unicoos.app", color: "#818cf8", external: true },
   { label: "All Unico Apps", href: "/apps", color: "#818cf8" },
-  { label: "UnicoOS", href: "https://unicoos.app", color: "#818cf8", external: true },
   { label: "UnicoJam", href: "/unicojam", color: "#a78bfa" },
   { label: "UnicoMusic", href: "/unicomusic", color: "#f9a8d4" },
   { label: "UnicoTube", href: "/unicotube", color: "#fca5a5" },
@@ -21,8 +29,6 @@ const LINKS: LinkItem[] = [
   { label: "Unico3D", href: "/unico3d", color: "#fdba74" },
   { label: "UnicoCard", href: "/unicocard", color: "#f0c96e" },
   { label: "UniPersonal", href: "/unipersonal", color: "#6ee7b7" },
-  { label: "Our Companies", href: "#companies", color: "#d1d5db" },
-  { label: "Contact", href: "#contact", color: "#d1d5db" },
 ];
 
 export default function MobileMenu() {

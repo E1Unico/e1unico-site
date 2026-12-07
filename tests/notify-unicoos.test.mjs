@@ -45,5 +45,42 @@ const slow = await notifyUnicoOS({ product: "unicojam", email: "a@b.co" }, ON, h
 const took = Date.now() - t0;
 ok(`a hanging UnicoOS gives up after ~${TIMEOUT_MS}ms and returns false`, slow === false && took >= TIMEOUT_MS - 50 && took < TIMEOUT_MS + 1500);
 
+// ── E1Unico.com events → the CRM board (2026-12-07) ──────────────────────
+{
+  const { e1unicoEventBody, e1unicoSyncSecret, dollarsFrom, notifyUnicoOSEvent, looksLikeEmail } = await import("../lib/notify-unicoos.ts");
+  const SECRET = "s3cret-s3cret-s3cret-1234";
+  const ON2 = { ...ON, E1UNICO_SYNC_SECRET: SECRET };
+
+  ok("secret: missing or short → null; long enough → trimmed", e1unicoSyncSecret({}) === null && e1unicoSyncSecret({ E1UNICO_SYNC_SECRET: "short" }) === null && e1unicoSyncSecret({ E1UNICO_SYNC_SECRET: ` ${SECRET}\n` }) === SECRET);
+  ok("dollarsFrom: '$2,550' → 2550, '$99/mo' → 99, 149.5 → 149.5", dollarsFrom("$2,550") === 2550 && dollarsFrom("$99/mo") === 99 && dollarsFrom(149.5) === 149.5);
+  ok("dollarsFrom: junk, zero, negative, huge → 0", [undefined, null, "", "free", 0, -5, 1e9, NaN, {}].every((v) => dollarsFrom(v) === 0));
+  ok("looksLikeEmail", looksLikeEmail(" a@b.co ") && !looksLikeEmail("361-555-0100") && !looksLikeEmail(undefined));
+
+  const lead = e1unicoEventBody({ product: "e1unico", name: "Maria", phone: "(361) 555-0100", interest: "Call back", details: "Weekday evening", source: "homepage-callback" }, false);
+  ok("call-back with only a phone is sent, no secret needed", JSON.stringify(lead) === JSON.stringify({ product: "e1unico", phone: "(361) 555-0100", name: "Maria", interest: "Call back", useCase: "Weekday evening", source: "e1unico-site:homepage-callback" }));
+  ok("a lead with neither an email nor a ten-digit phone → nothing sent", e1unicoEventBody({ product: "e1unico", name: "X", phone: "555-0100" }, true) === null && e1unicoEventBody({ product: "e1unico", email: "nope" }, true) === null);
+  ok("a plain lead never carries a value without the secret", !("value" in e1unicoEventBody({ product: "e1unico", email: "a@b.co", value: 500 }, false)));
+  ok("an order without the secret → nothing sent", e1unicoEventBody({ product: "e1unico-order", email: "a@b.co", phone: "3615550100" }, false) === null);
+  ok("a sale without the secret → nothing sent", e1unicoEventBody({ product: "e1unico-sale", email: "a@b.co", value: 2550 }, false) === null);
+  const sale = e1unicoEventBody({ product: "e1unico-sale", name: "Maria Lopez", email: "m@example.com", interest: "launch-special", value: 2550, ref: "cs_live_a1B2c3D4", source: "checkout" }, true);
+  ok("a sale with the secret: amount, ref and tagged source", sale.value === 2550 && sale.ref === "cs_live_a1B2c3D4" && sale.source === "e1unico-site:checkout" && sale.email === "m@example.com" && !("phone" in sale));
+  ok("a bad ref is dropped, not sent", !("ref" in e1unicoEventBody({ product: "e1unico-sale", email: "a@b.co", ref: "has space" }, true)));
+  ok("unknown product → nothing sent", e1unicoEventBody({ product: "unicojam", email: "a@b.co" }, true) === null);
+  ok("long fields are capped", e1unicoEventBody({ product: "e1unico", email: "a@b.co", name: "x".repeat(500), details: "y".repeat(5000) }, false).useCase.length === 1000);
+
+  const { productTitle } = await import("../lib/notify-unicoos.ts");
+  ok("productTitle: slugs read like names", productTitle("launch-special") === "Launch Special" && productTitle("llc-formation") === "LLC Formation" && productTitle("unicocare-essential") === "UnicoCare Essential" && productTitle("custom-unicoos") === "Custom UnicoOS" && productTitle(undefined) === "");
+
+  calls.length = 0;
+  ok("events: off → false and no request", (await notifyUnicoOSEvent({ product: "e1unico", email: "a@b.co" }, { E1UNICO_SYNC_SECRET: SECRET }, fakeFetch(200))) === false && calls.length === 0);
+  ok("on, no secret: a lead goes out without the secret header", (await notifyUnicoOSEvent({ product: "e1unico", phone: "3615550100" }, ON, fakeFetch(200))) === true && !("x-e1unico-secret" in calls.at(-1).init.headers));
+  calls.length = 0;
+  ok("on, no secret: a sale is not sent at all", (await notifyUnicoOSEvent({ product: "e1unico-sale", email: "a@b.co", value: 2550 }, ON, fakeFetch(200))) === false && calls.length === 0);
+  ok("on + secret: the sale goes out with the header", (await notifyUnicoOSEvent({ product: "e1unico-sale", email: "a@b.co", value: 2550, ref: "cs_live_a1B2c3D4" }, ON2, fakeFetch(200))) === true && calls.at(-1).init.headers["x-e1unico-secret"] === SECRET && calls.at(-1).url === "https://unicoos.app/api/leads" && JSON.parse(calls.at(-1).init.body).value === 2550);
+  ok("the secret is never in the body", !calls.at(-1).init.body.includes(SECRET));
+  ok("events: UnicoOS 403/500 → false", (await notifyUnicoOSEvent({ product: "e1unico-sale", email: "a@b.co" }, ON2, fakeFetch(403))) === false);
+  ok("events: fetch throwing → false, never throws", (await notifyUnicoOSEvent({ product: "e1unico", email: "a@b.co" }, ON, async () => { throw new Error("down"); })) === false);
+}
+
 if (fails) { console.log(`\n${fails} notify-unicoos test(s) failed`); process.exit(1); }
 console.log("\nall notify-unicoos tests passed");

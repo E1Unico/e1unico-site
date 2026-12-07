@@ -7,7 +7,7 @@ type View = "idle" | "menu" | "chat" | "callback" | "thanks";
 
 const QUICK_PROMPTS = [
   "I need to launch a business 🚀",
-  "What's the 2K Special?",
+  "What's the Launch Special?",
   "How much is UnicoOS?",
   "I want a callback from Unico",
 ];
@@ -46,7 +46,7 @@ export default function AskUnico() {
   const [view, setView] = useState<View>("menu");
   const [bubble, setBubble] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: "Hey 👋 I'm Unico's AI — I can answer questions about the 2K Special, UnicoOS, UnicoCare, or get you a callback. What's on your mind?" },
+    { role: "assistant", content: "Hey 👋 I'm Unico's AI — I can answer questions about the Launch Special, UnicoOS, UnicoCare, or get you a callback. What's on your mind?" },
   ]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://e1unico.com"),
   title: "E1 Unico Corporation — Launch Your Business · BBB Accredited",
-  description: "BBB Accredited Texas business launch and consulting. The 2K Special gets you registered, branded, and operating. Call 1-833-E1-UNICO.",
+  description: "BBB Accredited Texas business launch and consulting. The Launch Special gets you registered, branded, and operating. Call 1-833-E1-UNICO.",
   applicationName: "E1 Unico",
   icons: {
     icon: [

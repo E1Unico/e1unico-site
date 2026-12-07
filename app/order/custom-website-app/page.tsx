@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import OrderForm from "../2k-special/form";
+import OrderForm from "../launch-special/form";
 
 export const metadata: Metadata = {
   title: "Order Custom Website / App — E1 Unico Corporation",
@@ -37,7 +37,7 @@ export default function CustomWebsiteAppPage() {
           <p style={{ color: "#9ca3af", fontSize: 16, maxWidth: 520, margin: "0 auto" }}>Fully custom-built. Unique design, advanced features, built to scale — we maintain it every month so it stays sharp.</p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "start" }} className="lg:grid-cols-2 grid-cols-1">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 40, alignItems: "start" }} className="lg:grid-cols-2 grid-cols-1">
           <div>
             <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 20, color: "white" }}>What You Get</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
