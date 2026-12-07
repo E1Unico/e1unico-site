@@ -27,7 +27,12 @@ export type ProductPrice = {
 
 export const PRICING: Record<string, ProductPrice> = {
   // ── Flagship ────────────────────────────────────────────────────────────
-  "2k-special":             { cents: 235000, cadence: "once",  stripePriceId: "price_1TgcFVJS6gY9XerPHWqeMkAr" },
+  // Renamed from "The 2K Special" and raised $2,350 -> $2,550 on 2026-12-07 at
+  // Unico's instruction. The name no longer carries the number, so the next
+  // change is a one-line edit here instead of a rename across 17 files.
+  // Stripe product prod_Ufxu6ckzGmlwhD was renamed and its default price moved
+  // to the new one; the old $2,350 price is left active but unreferenced.
+  "launch-special":         { cents: 255000, cadence: "once",  stripePriceId: "price_1Uk2SSJS6gY9XerPH81dwnkP" },
 
   // ── Business launch, à la carte ─────────────────────────────────────────
   "llc-formation":          { cents:  64900, cadence: "once",  stripePriceId: "price_1TgcFUJS6gY9XerPkRbsMxwI" },

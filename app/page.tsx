@@ -12,7 +12,7 @@ import { priceLabel, priceAmount } from "../lib/pricing";
 export const metadata: Metadata = {
   title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
   description:
-    "BBB Accredited Texas launch firm. Filing, EIN, logo, email, Google profile and a website for $2,350 all in — then UnicoOS to actually run the business. Call 1-833-E1-UNICO.",
+    "BBB Accredited Texas launch firm. Filing, EIN, logo, email, Google profile and a website for $2,550 all in — then UnicoOS to actually run the business. Call 1-833-E1-UNICO.",
   alternates: { canonical: "/" },
 };
 
@@ -59,7 +59,7 @@ const osModules = [
 
 const stats = [
   { val: "BBB®", label: "Accredited Business" },
-  { val: "$2,350", label: "State Fee Included" },
+  { val: "$2,550", label: "State Fee Included" },
   { val: "7×", label: "Days a Week" },
   { val: "100%", label: "Texas Built" },
 ];
@@ -126,7 +126,7 @@ const faqs = [
     a: "About a week for everything we control. State filing times are set by Texas and can add a few days. We start within 24 hours of your order.",
   },
   {
-    q: "What is actually included in $2,350?",
+    q: "What is actually included in $2,550?",
     a: "The filing, the EIN, a registered agent, your logo, business email on your domain, your Google Business Profile, a five-page website, and your first month of UnicoCare Essential. The state filing fee is inside that number.",
   },
   {
@@ -195,7 +195,7 @@ const jsonLd = {
   url: "https://e1unico.com",
   logo: "https://e1unico.com/e1unico-logo.jpg",
   image: "https://e1unico.com/e1unico-logo.jpg",
-  description: "BBB Accredited Texas business launch and consulting company. The 2K Special gets businesses registered, branded, and operating.",
+  description: "BBB Accredited Texas business launch and consulting company. The Launch Special gets businesses registered, branded, and operating.",
   telephone: "+18333186426",
   email: SUPPORT_EMAIL,
   priceRange: "$$",
@@ -268,7 +268,7 @@ export default function Home() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 34 }}>
             <a href="#pricing" style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
-              Start your launch · $2,350
+              Start your launch · $2,550
             </a>
             <a href="#film" style={{ border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", color: "white", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
               Watch the 22-second tour
@@ -355,7 +355,7 @@ export default function Home() {
           </div>
 
           <div style={{ marginTop: 56 }}>
-            <p style={{ ...eyebrow, color: GOLD }}>Everything in the 2K Special</p>
+            <p style={{ ...eyebrow, color: GOLD }}>Everything in the Launch Special</p>
             <h3 style={{ fontSize: "clamp(24px,3.4vw,34px)", fontWeight: 900, letterSpacing: "-0.025em", marginTop: 12, marginBottom: 24 }}>
               Eight things, one price.
             </h3>
@@ -437,9 +437,9 @@ export default function Home() {
               <p style={{ fontWeight: 900, fontSize: 18, marginBottom: 4 }}>E1 Unico Corporation</p>
               <p style={{ fontSize: 12.5, color: GOLD, fontWeight: 600, marginBottom: 12 }}>Business Launch &amp; Consulting · BBB Accredited</p>
               <p style={{ color: MUT, fontSize: 14.5, lineHeight: 1.6, marginBottom: 18 }}>
-                All-in-one business launch. The 2K Special gets you registered, branded and operating.
+                All-in-one business launch. The Launch Special gets you registered, branded and operating.
               </p>
-              <BuyButton product="2k-special" label="Order now →"
+              <BuyButton product="launch-special" label="Order now →"
                 style={{ background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 14.5, padding: "11px 20px", borderRadius: 10, border: "none", cursor: "pointer" }} />
             </div>
             <div className="card-lift" style={{ ...cardBase, borderColor: "rgba(74,124,255,0.3)", background: "rgba(74,124,255,0.06)" }}>
@@ -484,8 +484,8 @@ export default function Home() {
 
             <div style={{ ...cardBase, borderColor: GOLD, background: "linear-gradient(180deg, rgba(255,176,32,0.08), rgba(255,176,32,0) 60%), #0d0e16", display: "flex", flexDirection: "column", padding: "30px 26px" }}>
               <span style={{ alignSelf: "flex-start", fontSize: 11.5, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", background: GOLD, color: "#120c00", padding: "5px 11px", borderRadius: 999, marginBottom: 14 }}>Most popular</span>
-              <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>The 2K Special</p>
-              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>{priceLabel("2k-special")}</p>
+              <p style={{ fontWeight: 800, fontSize: 21, letterSpacing: "-0.01em" }}>The Launch Special</p>
+              <p style={{ fontSize: 46, fontWeight: 900, letterSpacing: "-0.03em", marginTop: 12, fontVariantNumeric: "tabular-nums" }}>{priceLabel("launch-special")}</p>
               <p style={{ color: MUT2, fontSize: 14, marginTop: 6 }}>One payment, state filing fee included. Then UnicoCare from $99/mo.</p>
               <div style={{ marginTop: 22, flex: 1 }}>
                 <Bullets items={[
@@ -498,7 +498,7 @@ export default function Home() {
                 ]} icon="check" />
               </div>
               <div style={{ marginTop: 26 }}>
-                <BuyButton product="2k-special" label="Start your launch →"
+                <BuyButton product="launch-special" label="Start your launch →"
                   style={{ width: "100%", background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 16, padding: "15px 24px", borderRadius: 12, border: "none", cursor: "pointer" }} />
               </div>
             </div>
@@ -548,7 +548,7 @@ export default function Home() {
           </div>
 
           <p style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 16, color: MUT, fontSize: 15.5, marginTop: 28, lineHeight: 1.6, maxWidth: "80ch" }}>
-            The Texas state filing fee is inside the $2,350, so nothing is added at checkout. Your first
+            The Texas state filing fee is inside the $2,550, so nothing is added at checkout. Your first
             month of UnicoCare Essential is free, and an active plan from $99/mo is required after that
             to keep your website and business email hosted and supported. We say this here so it is not
             a surprise later.

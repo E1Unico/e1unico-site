@@ -5,7 +5,10 @@ const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY || "placeholder
 
 const PRICES: Record<string, { mode: "payment" | "subscription"; line_items: { price: string; quantity: number }[] }> = {
   // ── Flagship ──────────────────────────────────────────────────────────
-  "2k-special":             { mode: "payment",      line_items: [{ price: "price_1TgcFVJS6gY9XerPHWqeMkAr", quantity: 1 }] }, // $2,350
+  "launch-special":         { mode: "payment",      line_items: [{ price: "price_1Uk2SSJS6gY9XerPH81dwnkP", quantity: 1 }] }, // $2,550
+  // Legacy slug. Old emails, links and the retired /order/2k-special page point
+  // here; they charge the current price, and the order page shows it first.
+  "2k-special":             { mode: "payment",      line_items: [{ price: "price_1Uk2SSJS6gY9XerPH81dwnkP", quantity: 1 }] }, // $2,550
   "custom-unicoos":         { mode: "payment",      line_items: [{ price: "price_1Tgbz9JS6gY9XerPKGp2E4ex", quantity: 1 }, { price: "price_1TgbzAJS6gY9XerPleAaAZ2y", quantity: 1 }] }, // $2,500 setup + $2,000/mo
   // ── Business Launch À La Carte ─────────────────────────────────────────
   "llc-formation":          { mode: "payment",      line_items: [{ price: "price_1TgcFUJS6gY9XerPkRbsMxwI", quantity: 1 }] }, // $649 incl state fee
@@ -30,7 +33,7 @@ const PRICES: Record<string, { mode: "payment" | "subscription"; line_items: { p
   "ecommerce-hosting":      { mode: "subscription", line_items: [{ price: "price_1Tgc9MJS6gY9XerPffUBXd5Y", quantity: 1 }] }, // $247/mo
   "website-care":           { mode: "subscription", line_items: [{ price: "price_1Tgc9NJS6gY9XerP3gGlWRRn", quantity: 1 }] }, // $97/mo
   "unicoos-website-bundle": { mode: "payment",      line_items: [{ price: "price_1TgcLjJS6gY9XerPCtfvNBP0", quantity: 1 }] }, // $2,497
-  // ── UnicoCare (required monthly hosting + care plans; 1st month included with 2K Special) ──
+  // ── UnicoCare (required monthly hosting + care plans; 1st month included with the Launch Special) ──
   "unicocare-essential":    { mode: "subscription", line_items: [{ price: "price_1TlXt2JS6gY9XerPydmDx2FN", quantity: 1 }] }, // $99/mo
   "unicocare-visible":      { mode: "subscription", line_items: [{ price: "price_1TlXt3JS6gY9XerPpRIjwsIa", quantity: 1 }] }, // $199/mo
   "unicocare-ai":           { mode: "subscription", line_items: [{ price: "price_1TlXt3JS6gY9XerPy8EoLo1E", quantity: 1 }] }, // $299/mo

@@ -48,4 +48,13 @@ const hardcoded = [...catalog.matchAll(/product: "([a-z0-9-]+)",[^\n]*?price:\s*
 assert.deepEqual(hardcoded, [],
   `catalogue has hand-typed prices; use priceLabel() instead:\n  ${hardcoded.join("\n  ")}`);
 
+// Legacy slugs must charge the same price as the slug that replaced them, so a
+// stale link never checks out at a retired price.
+const ALIASES = { "2k-special": "launch-special" };
+for (const [oldKey, newKey] of Object.entries(ALIASES)) {
+  if (!charged[oldKey]) continue;
+  assert.deepEqual(charged[oldKey], charged[newKey],
+    `legacy slug "${oldKey}" charges ${charged[oldKey]} but "${newKey}" charges ${charged[newKey]}`);
+}
+
 console.log(`pricing OK — ${checked} products agree with the checkout route, no hand-typed prices`);

@@ -4,6 +4,14 @@ import { forSaleRewrites } from "./lib/for-sale";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // /order/2k-special was the flagship's URL until the offer was renamed to
+  // The Launch Special (2026-12). Old links, emails and search results still
+  // point at it, so it moves permanently rather than 404ing.
+  async redirects() {
+    return [
+      { source: "/order/2k-special", destination: "/order/launch-special", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       // Runs before filesystem routes so /manuel/* stays reachable

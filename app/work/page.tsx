@@ -85,7 +85,7 @@ export default function WorkPage() {
         <div style={{ maxWidth: 1120, margin: "40px auto 0", textAlign: "center" }}>
           <p style={{ color: MUT, fontSize: 16 }}>Want yours on this page?</p>
           <Link href="/#pricing" style={{ display: "inline-block", marginTop: 16, background: GOLD, color: "#120c00", fontWeight: 700, fontSize: 17, padding: "16px 28px", borderRadius: 13, textDecoration: "none" }}>
-            Start your launch · $2,350
+            Start your launch · $2,550
           </Link>
         </div>
       </section>

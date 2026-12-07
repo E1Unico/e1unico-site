@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 // Stripe Checkout webhook — the only automated trigger that tells the team a
 // sale actually happened. The success page promises Unico will reach out
 // within 24 hours; this is what makes that promise real for every product in
-// app/api/checkout/route.ts's PRICES map (2K Special, UnicoOS plans,
+// app/api/checkout/route.ts's PRICES map (Launch Special, UnicoOS plans,
 // UnicoCare, career docs, websites, à la carte formation items, etc.).
 //
 // Requires a webhook endpoint configured in the Stripe Dashboard, pointed at

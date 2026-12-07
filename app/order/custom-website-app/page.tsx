@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import OrderForm from "../2k-special/form";
+import OrderForm from "../launch-special/form";
 
 export const metadata: Metadata = {
   title: "Order Custom Website / App — E1 Unico Corporation",

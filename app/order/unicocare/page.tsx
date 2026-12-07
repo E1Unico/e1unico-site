@@ -84,7 +84,7 @@ const TIERS: Tier[] = [
 ];
 
 const FAQS = [
-  { q: "Is UnicoCare required?", a: "Yes. Every 2K Special launch includes 1 month of UnicoCare Essential free. After that, an active UnicoCare plan ($99/mo minimum) is required so your email + website stay live, secure, and supported." },
+  { q: "Is UnicoCare required?", a: "Yes. Every Launch Special launch includes 1 month of UnicoCare Essential free. After that, an active UnicoCare plan ($99/mo minimum) is required so your email + website stay live, secure, and supported." },
   { q: "Can I upgrade or downgrade later?", a: "Anytime. Move between Essential, Visible, AI, and Pro from your UnicoOS account. Changes apply the next billing cycle." },
   { q: "What is AEO?", a: "Answer Engine Optimization — making sure ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews can find, understand, and cite your business when people ask AI questions in your niche." },
   { q: "What if I already have hosting?", a: "We migrate it. Part of onboarding. You end up on one bill, one phone number, one team." },
@@ -129,7 +129,7 @@ export default function UnicoCarePage() {
 
           <div style={{ marginTop: 22, display: "inline-flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             <span style={{ background: "rgba(201,168,76,0.1)", border: "1px solid rgba(201,168,76,0.3)", color: "#f0c96e", fontSize: 12, fontWeight: 700, padding: "6px 14px", borderRadius: 999 }}>
-              ✨ 1st month FREE with the 2K Special
+              ✨ 1st month FREE with the Launch Special
             </span>
             <span style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "#9ca3af", fontSize: 12, fontWeight: 600, padding: "6px 14px", borderRadius: 999 }}>
               No long-term contract · Cancel anytime after month 1
