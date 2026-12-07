@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { SUPPORT_EMAIL } from "../../../../lib/contact";
+import { notifyUnicoOSEvent } from "../../../../lib/notify-unicoos";
 
 export const runtime = "nodejs";
 
@@ -152,6 +153,19 @@ Reach out within 24 hours.`;
     notifyResend(`💰 New order — ${product} (${amount}${recurring})`, html),
     notifyTwilioSms(sms),
     notifyWebhook({ product, amount, name, email, phone, mode: session.mode, sessionId: session.id, when }),
+    // File the sale in the CRM: the person's deal on the E1Unico.com board moves
+    // to Paid with the amount. The session id stops a Stripe retry filing it twice.
+    notifyUnicoOSEvent({
+      product: "e1unico-sale",
+      name: session.customer_details?.name || undefined,
+      email: session.customer_details?.email || undefined,
+      phone: session.customer_details?.phone || undefined,
+      interest: session.metadata?.product || undefined,
+      details: session.mode === "subscription" ? "Monthly subscription, first payment" : undefined,
+      value: session.amount_total != null ? session.amount_total / 100 : undefined,
+      ref: session.id,
+      source: "checkout",
+    }),
   ]);
 
   const delivered = results.some(r => r.status === "fulfilled" && r.value === true);

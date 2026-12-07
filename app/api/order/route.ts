@@ -1,5 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SUPPORT_EMAIL } from "../../../lib/contact";
+import { notifyUnicoOSEvent, dollarsFrom } from "../../../lib/notify-unicoos";
+
+export const runtime = "nodejs";
+
+// An order form used to reach the team only by email, and only when
+// RESEND_API_KEY was set. With the key missing the visitor saw "Order
+// Received!" and nobody was told. 2026-12-07: the same Telegram alert the
+// lead form and the Stripe webhook use now fires here too, the order is filed
+// in the CRM (E1Unico.com board, "Order placed"), and it is always written to
+// the runtime log. Plain text on purpose: a name with * or _ in it would make
+// Telegram reject a Markdown message. — Fable
+async function notifyTelegram(text: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.UNICO_TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return false;
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: text.slice(0, 3500), disable_web_page_preview: true }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -8,6 +34,32 @@ export async function POST(req: NextRequest) {
   if (!name || !email || !phone) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
+
+  const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+  const alert =
+`🛒 New E1Unico.com order form
+Product: ${str(product, 120) || "(not given)"}${price ? ` — ${str(price, 40)}` : ""}
+Name: ${str(name, 120)}
+Email: ${str(email, 160)}
+Phone: ${str(phone, 40)}${business ? `\nBusiness: ${str(business, 160)}` : ""}${notes ? `\nNotes: ${str(notes, 800)}` : ""}
+Reach out within 24 hours.`;
+
+  const [alerted, filed] = await Promise.all([
+    notifyTelegram(alert),
+    notifyUnicoOSEvent({
+      product: "e1unico-order",
+      name: str(name, 120),
+      email: str(email, 160),
+      phone: str(phone, 40),
+      business: str(business, 160),
+      interest: str(product, 120),
+      details: str(notes, 1000),
+      value: dollarsFrom(price),
+      source: "order-form",
+    }),
+  ]);
+  // Always in the runtime log, so an order is never silently dropped.
+  console.log("[order]", { product: str(product, 120), email: str(email, 160), alerted, filed });
 
   // Send email via Resend
   const RESEND_KEY = process.env.RESEND_API_KEY;
