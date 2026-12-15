@@ -10,9 +10,10 @@ import ServicesCatalog from "./components/ServicesCatalog";
 import { priceLabel, priceAmount } from "../lib/pricing";
 
 export const metadata: Metadata = {
-  title: "E1 Unico Corporation — We Launch Businesses, Then Hand You the System",
+  // 2026-12-15 (Uniclaw): shortened to fit Google's result line (UnicoOS UniSEO audit: title 69 and description 204 chars were cut off).
+  title: "E1 Unico — We Launch Businesses, Then Hand You the System",
   description:
-    "BBB Accredited Texas launch firm. Filing, EIN, registered agent, logo, business email and Google profile for one price, state fee included — then UnicoOS to actually run the business. Call 1-833-E1-UNICO.",
+    "BBB Accredited Texas launch firm. Filing, state fee, EIN, registered agent, logo, email and Google profile for one price, then UnicoOS. Call 1-833-E1-UNICO.",
   alternates: { canonical: "/" },
 };
 
@@ -266,6 +267,8 @@ export default function Home() {
   return (
     <main className="min-h-screen" style={{ background: "#05050a", color: "white" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* 2026-12-15 (Uniclaw): the FAQ below, also as FAQPage data for search and AI answer engines (UnicoOS UniSEO audit check). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
 
       {/* ── NAV ── */}
       <nav style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(5,5,10,0.92)", backdropFilter: "blur(16px)", borderBottom: `1px solid ${LINE}` }}>
