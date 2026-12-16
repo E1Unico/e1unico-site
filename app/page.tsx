@@ -228,6 +228,25 @@ const h2Style: React.CSSProperties = {
 const lede: React.CSSProperties = { color: MUT, fontSize: "clamp(17px,2vw,20px)", maxWidth: "62ch", marginTop: 18, lineHeight: 1.6 };
 const cardBase: React.CSSProperties = { border: `1px solid ${LINE}`, borderRadius: 18, background: PANEL, padding: "28px 26px", minWidth: 0 };
 
+
+// 2026-12-16 (Uniclaw): the Unico family, linked with "Unico + what it does" words, so a search like "Unico social media" or
+// "Unico business cards" finds the right site, and Google and AI tools see the sites as one company (Unico's ask, 2026-12-15).
+const UNICO_FAMILY: { name: string; what: string; url: string }[] = [
+  { name: "UnicoOS", what: "Unico business software and CRM", url: "https://www.unicoos.app" },
+  { name: "PowUni", what: "Unico social media", url: "https://www.powuni.com" },
+  { name: "UnicoCard", what: "Unico NFC business cards", url: "https://www.unicocard.com" },
+  { name: "UnicoSEO", what: "Unico SEO and AI search", url: "https://www.unicoseo.com" },
+  { name: "UnicoJam", what: "Unico AI music", url: "https://unicojam.com" },
+  { name: "UnicoGuard", what: "Unico cybersecurity", url: "https://unicoguard.com" },
+  { name: "UnicoHire", what: "Unico hiring and AI agents", url: "https://unicohire.app" },
+  { name: "UnicoClip", what: "Unico video clips", url: "https://unicoclip.com" },
+  { name: "UnicoDeal", what: "Unico local deals and auctions", url: "https://unicodeal.com" },
+  { name: "UnicoChurch", what: "Unico faith community", url: "https://www.unicochurch.com" },
+  { name: "UnicoBuild", what: "Unico websites and domains", url: "https://unicobuild.com" },
+  { name: "UniMail", what: "Unico business email", url: "https://unicoemail.com" },
+  { name: "UnicoVoice", what: "Unico voice dictation", url: "https://www.unicovoice.com" },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -257,6 +276,9 @@ const jsonLd = {
     opens: "19:30",
     closes: "21:30",
   },
+  // 2026-12-16 (Uniclaw): where E1 Unico works, and the Unico brands it owns, so search and AI tools tie them to this company.
+  areaServed: ["Port Lavaca, TX", "Spring, TX", "Houston, TX", "Texas"],
+  brand: UNICO_FAMILY.map((b) => ({ "@type": "Brand", name: b.name, url: b.url, description: b.what })),
   sameAs: [
     "https://www.bbb.org/us/tx/spring/profile/business-consultant/e1-unico-corporation-0915-90076784/",
     "https://sam.gov/entity/YSEHX6CMMWA9",
@@ -834,6 +856,12 @@ export default function Home() {
             <Link href="/legal/terms" style={{ color: MUT2, textDecoration: "none", fontWeight: 600 }}>Terms of Service</Link>
             <Link href="/trust" style={{ color: MUT2, textDecoration: "none", fontWeight: 600 }}>Trust &amp; Compliance</Link>
           </div>
+          <nav aria-label="The Unico family" style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginBottom: 20, fontSize: 12.5, justifyContent: "center" }}>
+            <span style={{ color: MUT2, fontWeight: 700 }}>The Unico family:</span>
+            {UNICO_FAMILY.map((b) => (
+              <a key={b.url} href={b.url} target="_blank" rel="noreferrer" style={{ color: MUT, textDecoration: "none" }}>{b.name}: {b.what}</a>
+            ))}
+          </nav>
           <p style={{ fontSize: 11.5, color: "#4b5563", textAlign: "center", lineHeight: 1.7 }}>
             © 2026 E1 Unico Corporation · LEI: 25490045C323WM1H6539 · SAM.gov Registered (UEI: YSEHX6CMMWA9) · BBB® Accredited · Texas · Building the Empire 🦅
           </p>
