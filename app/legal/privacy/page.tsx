@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "80px 20px 60px" }}>
         <Link href="/" style={{ fontSize: 13, color: "#9ca3af", textDecoration: "none" }}>← Back to E1Unico.com</Link>
         <h1 style={{ fontSize: 32, fontWeight: 900, marginTop: 20, marginBottom: 8 }}>Privacy Policy</h1>
-        <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 40 }}>Last updated September 7, 2026</p>
+        <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 40 }}>Last updated December 22, 2026</p>
 
         <div style={sectionStyle}>
           <h2 style={hStyle}>Who we are</h2>
@@ -41,6 +41,25 @@ export default function PrivacyPolicy() {
             transcript, so our team can follow up on your question.<br />
             • Payment information when you check out — this is collected and processed directly
             by Stripe; we never see or store your full card number.
+          </p>
+        </div>
+
+        <div style={sectionStyle}>
+          <h2 style={hStyle}>Live help on this site</h2>
+          <p style={pStyle}>
+            While you&apos;re on E1Unico.com, our team can see that someone is here, the pages viewed
+            during the visit in order, and whether this browser has been here before, so we can
+            offer help by chat or live video. We recognize a returning visitor by a random number
+            and a visit count kept on your device, not by your name. If you chat with our team, we
+            see your messages together with that visit.
+          </p>
+          <p style={pStyle}>
+            An invite to chat or video opens only if you accept it. Calls aren&apos;t recorded, but we
+            may keep written notes.
+          </p>
+          <p style={pStyle}>
+            Visit details are usually cleared after about a day, and which chats came from the same
+            browser after about two weeks. This runs on UnicoOS, our own business software.
           </p>
         </div>
 
