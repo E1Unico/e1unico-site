@@ -49,17 +49,41 @@ export default function PrivacyPolicy() {
           <p style={pStyle}>
             While you&apos;re on E1Unico.com, our team can see that someone is here, the pages viewed
             during the visit in order, and whether this browser has been here before, so we can
-            offer help by chat or live video. We recognize a returning visitor by a random number
-            and a visit count kept on your device, not by your name. If you chat with our team, we
-            see your messages together with that visit.
+            offer help by chat or live video. We recognize a returning browser by a random number
+            and a visit count kept on your device. If you chat with our team, we see your messages
+            together with that visit.
+          </p>
+          <p style={pStyle}>
+            We may also see your approximate city and state, or your country, as a best guess from
+            your internet connection. We don&apos;t ask your browser for your exact location, and we
+            don&apos;t keep your IP address with the visit. We see your name, email and phone only if
+            you type them in our live chat. We use these to help you and to call, message or email
+            you back.
+          </p>
+          <p style={pStyle}>
+            An AI helper called UniRo may say hello and answer you first in the live chat. Its messages
+            are marked as from an AI helper, and it can make mistakes. To write an answer, what&apos;s
+            said in the chat is sent to an AI provider such as Google, Groq or Cerebras. Our team can
+            read the chat, approve what the helper writes and take over at any time. Please don&apos;t
+            type card numbers or passwords in the chat.
+          </p>
+          <p style={pStyle}>
+            If you write to us in another language, your messages and our replies may be translated
+            by AI. To do that, the text is sent to an AI provider such as Google, Groq or Cerebras.
+            Replies translated this way are marked &quot;Translated&quot;.
           </p>
           <p style={pStyle}>
             An invite to chat or video opens only if you accept it. Calls aren&apos;t recorded, but we
             may keep written notes.
           </p>
           <p style={pStyle}>
-            Visit details are usually cleared after about a day, and which chats came from the same
-            browser after about two weeks. This runs on UnicoOS, our own business software.
+            We may keep the details of a visit, and which chats came from the same browser, for up to
+            six months, so you can pick up where you left off and we can help you better. For visits
+            from Europe and the UK, or where we can&apos;t tell the country, visit details are usually
+            cleared after about a day, and which chats came from the same browser after about two weeks.
+            Chat messages, and contact details you give us in the chat, stay in our records. To ask what
+            we have about you, or to have it deleted, email support@e1unico.com. This runs on UnicoOS,
+            our own business software.
           </p>
         </div>
 
