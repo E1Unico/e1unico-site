@@ -61,6 +61,13 @@ export default function PrivacyPolicy() {
             you back.
           </p>
           <p style={pStyle}>
+            An AI helper called UniRo may say hello and answer you first in the live chat. Its messages
+            are marked as from an AI helper, and it can make mistakes. To write an answer, what&apos;s
+            said in the chat is sent to an AI provider such as Google, Groq or Cerebras. Our team can
+            read the chat, approve what the helper writes and take over at any time. Please don&apos;t
+            type card numbers or passwords in the chat.
+          </p>
+          <p style={pStyle}>
             If you write to us in another language, your messages and our replies may be translated
             by AI. To do that, the text is sent to an AI provider such as Google, Groq or Cerebras.
             Replies translated this way are marked &quot;Translated&quot;.
@@ -70,9 +77,13 @@ export default function PrivacyPolicy() {
             may keep written notes.
           </p>
           <p style={pStyle}>
-            Visit details are usually cleared after about a day, and which chats came from the same
-            browser after about two weeks. Contact details you give us in the chat stay in our records.
-            This runs on UnicoOS, our own business software.
+            We may keep the details of a visit, and which chats came from the same browser, for up to
+            six months, so you can pick up where you left off and we can help you better. For visits
+            from Europe and the UK, or where we can&apos;t tell the country, visit details are usually
+            cleared after about a day, and which chats came from the same browser after about two weeks.
+            Chat messages, and contact details you give us in the chat, stay in our records. To ask what
+            we have about you, or to have it deleted, email support@e1unico.com. This runs on UnicoOS,
+            our own business software.
           </p>
         </div>
 
