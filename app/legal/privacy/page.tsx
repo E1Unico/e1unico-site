@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "80px 20px 60px" }}>
         <Link href="/" style={{ fontSize: 13, color: "#9ca3af", textDecoration: "none" }}>← Back to E1Unico.com</Link>
         <h1 style={{ fontSize: 32, fontWeight: 900, marginTop: 20, marginBottom: 8 }}>Privacy Policy</h1>
-        <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 40 }}>Last updated December 22, 2026</p>
+        <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 40 }}>Last updated December 23, 2026</p>
 
         <div style={sectionStyle}>
           <h2 style={hStyle}>Who we are</h2>
@@ -84,6 +84,30 @@ export default function PrivacyPolicy() {
             Chat messages, and contact details you give us in the chat, stay in our records. To ask what
             we have about you, or to have it deleted, email support@e1unico.com. This runs on UnicoOS,
             our own business software.
+          </p>
+        </div>
+
+        <div style={sectionStyle}>
+          <h2 style={hStyle}>Screen sharing on video calls</h2>
+          <p style={pStyle}>
+            On a video call, you and our team can each choose to share a screen: one browser tab,
+            one program window or a whole monitor. Our team may ask to see your screen, but nothing
+            on it is shown unless you pick what to show, and you can say no. You can stop sharing at
+            any time, and sharing also stops when the call ends.
+          </p>
+          <p style={pStyle}>
+            While you share, the person on the call sees everything in the tab, window or monitor
+            you picked, including messages that pop up there. Please close anything private first,
+            like passwords, bank pages or other people&apos;s information. We can see your screen,
+            but we can&apos;t click or type on your device.
+          </p>
+          <p style={pStyle}>
+            What you share is shown live, straight from your browser to theirs. We do not save it or
+            take pictures of it.
+          </p>
+          <p style={pStyle}>
+            Video calls are not recorded today. If recording is ever offered, it will not start
+            unless the people who have to approve it do: on a call between two people, both of you.
           </p>
         </div>
 
